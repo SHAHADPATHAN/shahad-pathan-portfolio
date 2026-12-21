@@ -28,11 +28,11 @@ export function ProjectOverview({ project }: { project: Project }) {
           <ScrollReveal className="h-full">
             <article className="surface-panel flex h-full flex-col rounded-2xl p-7 transition-colors hover:border-border-strong">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-destructive/30 bg-destructive/10 text-destructive-foreground">
-                  <AlertCircle className="size-5 text-destructive" aria-hidden="true" />
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-2 text-muted-foreground">
+                  <AlertCircle className="size-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">
+                  <span className="text-xs font-medium text-meta">
                     The Problem
                   </span>
                   <h3 className="font-display text-lg font-semibold text-foreground">
@@ -41,7 +41,7 @@ export function ProjectOverview({ project }: { project: Project }) {
                 </div>
               </div>
 
-              <div className="mt-6 flex-1 text-sm leading-relaxed text-muted-foreground">
+              <div className="mt-6 flex-1 text-sm leading-[1.6] text-muted-foreground">
                 <p>
                   {isProjectPlaceholder(project.problem)
                     ? "[ADD PROBLEM] — Outline the core constraints, manual workflows, data complexities, or performance challenges that required solving."
@@ -55,11 +55,11 @@ export function ProjectOverview({ project }: { project: Project }) {
           <ScrollReveal delay={0.1} className="h-full">
             <article className="surface-panel flex h-full flex-col rounded-2xl p-7 transition-colors hover:border-border-strong">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary-bright">
-                  <CheckCircle2 className="size-5 text-primary-bright" aria-hidden="true" />
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-2 text-primary">
+                  <CheckCircle2 className="size-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-primary-bright">
+                  <span className="text-xs font-medium text-primary">
                     The Solution
                   </span>
                   <h3 className="font-display text-lg font-semibold text-foreground">
@@ -68,7 +68,7 @@ export function ProjectOverview({ project }: { project: Project }) {
                 </div>
               </div>
 
-              <div className="mt-6 flex-1 text-sm leading-relaxed text-muted-foreground">
+              <div className="mt-6 flex-1 text-sm leading-[1.6] text-muted-foreground">
                 <p>
                   {isProjectPlaceholder(project.solution)
                     ? "[ADD SOLUTION] — Describe the architecture, algorithms, and interface decisions designed to resolve the stated problem."

@@ -61,13 +61,13 @@ export function ProjectHero({ project }: { project: Project }) {
             <div className="flex flex-wrap items-center gap-3">
               <span className="eyebrow">{project.category}</span>
               {project.status ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 font-mono text-xs tracking-wider uppercase text-emerald-400 font-medium">
-                  <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-3 py-1 text-xs text-muted-foreground font-medium">
+                  <span className="size-1.5 rounded-full bg-availability" />
                   {project.status}
                 </span>
               ) : null}
               {project.featured ? (
-                <span className="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 font-mono text-[0.625rem] tracking-[0.14em] uppercase text-primary-bright">
+                <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
                   Featured Project
                 </span>
               ) : null}
@@ -84,15 +84,15 @@ export function ProjectHero({ project }: { project: Project }) {
             </p>
 
             {project.status ? (
-              <div className="mt-5 flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs sm:text-sm text-foreground/90 backdrop-blur-sm">
-                <div className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/20 text-emerald-400 mt-0.5">
-                  <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="mt-5 flex items-start gap-3 rounded-2xl border border-border bg-surface p-4 text-xs sm:text-sm text-body">
+                <div className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 mt-0.5">
+                  <span className="size-2 rounded-full bg-availability" />
                 </div>
                 <div>
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
+                  <p className="text-xs font-medium text-foreground">
                     Project Status: {project.status}
                   </p>
-                  <p className="mt-0.5 leading-relaxed text-muted-foreground text-xs sm:text-[13px]">
+                  <p className="mt-0.5 leading-[1.6] text-muted-foreground text-xs sm:text-[13px]">
                     This system is currently undergoing active engineering and research. Core multi-agent reasoning, AST route extractors, and dynamic crawler modules are being developed and tested against benchmark environments.
                   </p>
                 </div>
@@ -101,7 +101,7 @@ export function ProjectHero({ project }: { project: Project }) {
 
             {/* Technology tags */}
             <div className="mt-6">
-              <p className="mb-2.5 font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">
+              <p className="mb-2.5 text-xs font-medium text-meta">
                 Stack &amp; Technologies
               </p>
               <ul className="flex flex-wrap gap-2">
@@ -109,10 +109,10 @@ export function ProjectHero({ project }: { project: Project }) {
                   <li
                     key={tech}
                     className={cn(
-                      "rounded-full border px-3 py-1 font-mono text-xs tracking-wider uppercase transition-colors",
+                      "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                       isProjectPlaceholder(tech)
-                        ? "border-dashed border-border text-muted-foreground"
-                        : "border-border bg-surface-2 text-foreground/90 hover:border-primary/50 hover:text-primary-bright",
+                        ? "border-dashed border-border text-meta"
+                        : "border-border bg-surface-2 text-body hover:border-border-strong hover:text-foreground",
                     )}
                   >
                     {tech}
@@ -157,14 +157,14 @@ export function ProjectHero({ project }: { project: Project }) {
             <ScrollReveal delay={0.15}>
               <div className="surface-panel glow-orange relative overflow-hidden rounded-2xl border border-border bg-surface-2/60">
                 {/* Browser bar */}
-                <div className="flex items-center justify-between border-b border-border/60 bg-surface/90 px-4 py-2.5 backdrop-blur-sm">
+                <div className="flex items-center justify-between border-b border-border bg-surface px-4 py-2.5">
                   <div className="flex items-center gap-1.5">
-                    <span className="size-2.5 rounded-full bg-red-500/70" />
-                    <span className="size-2.5 rounded-full bg-amber-500/70" />
-                    <span className="size-2.5 rounded-full bg-emerald-500/70" />
+                    <span className="size-2.5 rounded-full bg-border-strong" />
+                    <span className="size-2.5 rounded-full bg-border-strong" />
+                    <span className="size-2.5 rounded-full bg-border-strong" />
                   </div>
-                  <div className="flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
-                    <Globe className="size-3.5 text-primary" />
+                  <div className="flex items-center gap-1.5 text-xs text-meta">
+                    <Globe className="size-3.5 text-muted-foreground" />
                     <span className="truncate max-w-[200px]">
                       {project.liveUrl ? new URL(project.liveUrl).hostname : "live-preview"}
                     </span>

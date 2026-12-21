@@ -33,11 +33,11 @@ export function ProjectLessons({ project }: { project: Project }) {
           <ScrollReveal className="h-full">
             <article className="surface-panel flex h-full flex-col rounded-2xl p-7 transition-colors hover:border-border-strong">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-primary-bright">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-2 text-muted-foreground">
                   <BookOpen className="size-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-muted-foreground">
+                  <span className="text-xs font-medium text-meta">
                     Retrospective
                   </span>
                   <h3 className="font-display text-base font-semibold text-foreground">
@@ -48,8 +48,8 @@ export function ProjectLessons({ project }: { project: Project }) {
 
               <ul className="mt-6 flex-1 space-y-3.5">
                 {lessons.map((lesson, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
-                    <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
+                  <li key={i} className="flex items-start gap-3 text-sm leading-[1.6] text-muted-foreground">
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-meta" />
                     <span>{lesson}</span>
                   </li>
                 ))}
@@ -61,11 +61,11 @@ export function ProjectLessons({ project }: { project: Project }) {
           <ScrollReveal delay={0.1} className="h-full">
             <article className="surface-panel flex h-full flex-col rounded-2xl p-7 transition-colors hover:border-border-strong">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-primary-bright">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-2 text-muted-foreground">
                   <Lightbulb className="size-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-muted-foreground">
+                  <span className="text-xs font-medium text-meta">
                     Roadmap
                   </span>
                   <h3 className="font-display text-base font-semibold text-foreground">
@@ -76,8 +76,8 @@ export function ProjectLessons({ project }: { project: Project }) {
 
               <ul className="mt-6 flex-1 space-y-3.5">
                 {improvements.map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
-                    <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary-bright" />
+                  <li key={i} className="flex items-start gap-3 text-sm leading-[1.6] text-muted-foreground">
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
                     <span>{item}</span>
                   </li>
                 ))}

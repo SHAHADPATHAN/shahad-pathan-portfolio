@@ -3,7 +3,7 @@ import {
   Bot,
   X,
   Send,
-  Sparkles,
+  Cpu,
   Trash2,
   ArrowUpRight,
   Lightbulb,
@@ -13,6 +13,17 @@ import {
   ChevronUp,
   Volume2,
   VolumeX,
+  FolderKanban,
+  Briefcase,
+  GraduationCap,
+  Award,
+  Phone,
+  MessageCircle,
+  Mail,
+  FileText,
+  Github,
+  Globe,
+  Wrench,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { profile } from "@/data/profile";
@@ -38,6 +49,24 @@ const SUGGESTED_PROMPTS = [
   "How can I contact or hire Shahad?",
 ];
 
+function getQuickActionIcon(action: NonNullable<AIInferenceResult["quickActions"]>[number]) {
+  const label = action.label.toLowerCase();
+  const payload = (action.payload ?? "").toLowerCase();
+  if (action.actionType === "copy_email" || label.includes("email")) return Mail;
+  if (action.actionType === "download_resume" || label.includes("resume")) return FileText;
+  if (payload.startsWith("tel:") || label.includes("call")) return Phone;
+  if (payload.includes("wa.me") || label.includes("whatsapp")) return MessageCircle;
+  if (payload.includes("github.com") || label.includes("github") || label.includes("repository") || label.includes("code")) return Github;
+  if (payload.includes("http") && label.includes("live")) return Globe;
+  if (payload === "projects" || label.includes("project")) return FolderKanban;
+  if (payload === "experience" || label.includes("experience") || label.includes("internship")) return Briefcase;
+  if (payload === "education" || label.includes("education") || label.includes("gtu")) return GraduationCap;
+  if (payload === "awards" || label.includes("cert") || label.includes("award") || label.includes("isro")) return Award;
+  if (payload === "skills" || label.includes("skill")) return Wrench;
+  if (payload === "contact" || label.includes("contact") || label.includes("hire")) return Phone;
+  return Cpu;
+}
+
 function CodeBlock({ code, language }: { code: string; language: string }) {
   const [copied, setCopied] = useState(false);
 
@@ -58,8 +87,8 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
         >
           {copied ? (
             <>
-              <Check className="size-3 text-emerald-400" />
-              <span className="text-emerald-400">Copied</span>
+              <Check className="size-3 text-availability" />
+              <span className="text-foreground">Copied</span>
             </>
           ) : (
             <>
@@ -69,7 +98,7 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
           )}
         </button>
       </div>
-      <pre className="overflow-x-auto p-3 text-primary-bright leading-relaxed">
+      <pre className="overflow-x-auto p-3 text-body leading-relaxed">
         <code>{code}</code>
       </pre>
     </div>
@@ -181,32 +210,32 @@ export function PortfolioChatbot() {
     {
       id: "welcome-1",
       sender: "bot",
-      text: `👋 Hi! I'm **Shahad AI** — personal AI assistant for **Shahad Pathan**.\n\nI can answer any questions about Shahad's **engineering projects** (AegisAI, PRISM, Wriper, VidSnap), **technical skills**, **B.E. Computer Engineering degree at GTU (Class of 2028)**, **verified certifications & hackathons**, **internship experience**, or **how to contact and hire him**.\n\nWhat would you like to know?`,
+      text: `Hi! I'm **Shahad AI** — personal AI assistant for **Shahad Pathan**.\n\nI can answer any questions about Shahad's **engineering projects** (AegisAI, PRISM, Wriper, VidSnap), **technical skills**, **B.E. Computer Engineering degree at GTU (Class of 2028)**, **verified certifications & hackathons**, **internship experience**, or **how to contact and hire him**.\n\nWhat would you like to know?`,
       thoughtProcess: "Initialized portfolio intelligence engine grounded in Shahad Pathan's verified project, internship, and credential data.",
       timestamp: "Just now",
       quickActions: [
         {
-          label: "🚀 Featured AI Projects",
+          label: "Featured AI Projects",
           actionType: "send_message",
           payload: "What are Shahad's top projects?",
         },
         {
-          label: "💼 Work Experience",
+          label: "Work Experience",
           actionType: "send_message",
           payload: "Tell me about his internships and work experience",
         },
         {
-          label: "🎓 Education & GTU '28",
+          label: "Education & GTU '28",
           actionType: "send_message",
           payload: "What is his degree and education at GTU?",
         },
         {
-          label: "🏆 Verified Certifications",
+          label: "Verified Certifications",
           actionType: "send_message",
           payload: "What certifications does he hold?",
         },
         {
-          label: "📞 Contact & Hire",
+          label: "Contact & Hire",
           actionType: "send_message",
           payload: "How can I contact or hire Shahad?",
         },
@@ -320,7 +349,7 @@ export function PortfolioChatbot() {
       {
         id: `welcome-${Date.now()}`,
         sender: "bot",
-        text: `Chat cleared! ✨ Ask me anything about Shahad's projects, skills, education, internships, certifications, or contact info.`,
+        text: `Chat cleared! Ask me anything about Shahad's projects, skills, education, internships, certifications, or contact info.`,
         thoughtProcess: "Context buffer flushed. Ready for new queries.",
         timestamp: "Just now",
         quickActions: SUGGESTED_PROMPTS.slice(0, 4).map((prompt) => ({
@@ -341,12 +370,11 @@ export function PortfolioChatbot() {
           onClick={() => setIsOpen((prev) => !prev)}
           aria-expanded={isOpen}
           aria-label={isOpen ? "Close AI Assistant" : "Open AI Assistant"}
-          className="group relative flex size-11 items-center justify-center rounded-full border border-primary/40 bg-surface/95 text-primary-bright shadow-xl backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:border-primary hover:bg-surface-2 hover:shadow-[0_0_20px_var(--glow)] active:scale-95 sm:size-12"
+          className="group relative flex size-11 items-center justify-center rounded-full border border-border-strong bg-surface text-foreground shadow-lg backdrop-blur-xl transition-colors duration-200 hover:border-primary hover:bg-surface-2 hover:text-primary active:scale-95 sm:size-12"
           title={isOpen ? "Close AI Assistant" : "Open Shahad AI Assistant"}
         >
           <span className="absolute -top-0.5 -right-0.5 flex size-2.5">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500 border-2 border-background" />
+            <span className="relative inline-flex size-2.5 rounded-full bg-availability border-2 border-background" />
           </span>
 
           <Bot className="size-5 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110" />
@@ -363,21 +391,24 @@ export function PortfolioChatbot() {
             transition={{ duration: 0.22, ease: "easeOut" }}
             className="fixed right-4 bottom-24 z-50 flex h-[600px] w-[calc(100vw-2rem)] sm:w-[460px] flex-col overflow-hidden rounded-3xl border border-border bg-background/95 shadow-2xl backdrop-blur-2xl"
           >
-            {/* Header: Cleaned of external LLM badges */}
-            <div className="flex items-center justify-between border-b border-border/80 bg-surface/90 px-4 py-3 backdrop-blur-md">
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-border bg-surface px-4 py-3">
               <div className="flex items-center gap-2.5">
-                <div className="relative flex size-9 items-center justify-center rounded-xl border border-primary/40 bg-primary/10 text-primary-bright shadow-[0_0_12px_var(--glow)]">
+                <div className="relative flex size-9 items-center justify-center rounded-xl border border-border bg-surface-2 text-muted-foreground">
                   <Bot className="size-5" />
-                  <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-2 border-surface bg-emerald-500" />
+                  <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-2 border-surface bg-availability" />
                 </div>
                 <div>
-                  <h3 className="font-display text-sm font-bold text-foreground flex items-center gap-1.5">
+                  <h3 className="font-display text-sm font-semibold text-foreground flex items-center gap-1.5">
                     Shahad AI
-                    <span className="rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.5 font-mono text-[9px] text-primary-bright font-semibold">
+                    <span className="rounded-md border border-border bg-surface-2 px-1.5 py-0.5 text-[10px] text-meta font-medium">
                       Portfolio Intelligence
                     </span>
                   </h3>
-                  <p className="font-mono text-[10px] text-emerald-400">● Online · Verified Knowledge Base</p>
+                  <p className="text-[11px] text-meta flex items-center gap-1.5">
+                    <span className="size-1.5 rounded-full bg-availability" />
+                    Online · Verified Knowledge Base
+                  </p>
                 </div>
               </div>
 
@@ -412,7 +443,7 @@ export function PortfolioChatbot() {
                 >
                   <div className="flex items-start gap-2 max-w-[92%]">
                     {msg.sender === "bot" ? (
-                      <span className="flex size-6 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary-bright mt-0.5">
+                      <span className="flex size-6 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 text-muted-foreground mt-0.5">
                         <Bot className="size-3.5" />
                       </span>
                     ) : null}
@@ -420,16 +451,16 @@ export function PortfolioChatbot() {
                     <div className="flex flex-col gap-1 w-full">
                       {/* Thought Process (CoT) Accordion for Bot Messages */}
                       {msg.sender === "bot" && msg.thoughtProcess ? (
-                        <div className="mb-1 rounded-xl border border-primary/20 bg-primary/5 p-2 text-[10px] text-muted-foreground">
+                        <div className="mb-1 rounded-xl border border-border bg-surface-2/60 p-2 text-[11px] text-meta">
                           <button
                             type="button"
                             onClick={() =>
                               setExpandedThoughtId((prev) => (prev === msg.id ? null : msg.id))
                             }
-                            className="flex w-full items-center justify-between font-mono font-medium text-primary-bright/80 hover:text-primary-bright"
+                            className="flex w-full items-center justify-between font-medium text-muted-foreground hover:text-foreground"
                           >
                             <span className="flex items-center gap-1">
-                              <Sparkles className="size-3 text-primary" />
+                              <Cpu className="size-3 text-muted-foreground" />
                               Reasoning Engine
                             </span>
                             {expandedThoughtId === msg.id ? (
@@ -440,7 +471,7 @@ export function PortfolioChatbot() {
                           </button>
 
                           {expandedThoughtId === msg.id && (
-                            <p className="mt-1.5 font-mono text-[10px] leading-relaxed text-muted-foreground/90 border-t border-border/40 pt-1.5">
+                            <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground border-t border-border pt-1.5">
                               {msg.thoughtProcess}
                             </p>
                           )}
@@ -449,10 +480,10 @@ export function PortfolioChatbot() {
 
                       {/* Message Bubble */}
                       <div
-                        className={`rounded-2xl px-4 py-2.5 shadow-sm ${
+                        className={`rounded-2xl px-4 py-2.5 ${
                           msg.sender === "user"
                             ? "bg-primary text-primary-foreground font-medium rounded-br-xs"
-                            : "border border-border/80 bg-surface/90 text-foreground rounded-bl-xs"
+                            : "border border-border bg-surface text-body rounded-bl-xs"
                         }`}
                       >
                         <FormattedMessageText text={msg.text} />
@@ -461,22 +492,26 @@ export function PortfolioChatbot() {
                       {/* Contextual Quick Actions (Bot only) */}
                       {msg.sender === "bot" && msg.quickActions && msg.quickActions.length > 0 && (
                         <div className="mt-1 flex flex-wrap gap-1.5">
-                          {msg.quickActions.map((action, actIdx) => (
-                            <button
-                              key={actIdx}
-                              type="button"
-                              onClick={() => handleActionClick(action)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-primary-bright transition-all hover:bg-primary hover:text-primary-foreground active:scale-95 shadow-xs"
-                            >
-                              <span>{action.label}</span>
-                              <ArrowUpRight className="size-2.5" />
-                            </button>
-                          ))}
+                          {msg.quickActions.map((action, actIdx) => {
+                            const ActionIcon = getQuickActionIcon(action);
+                            return (
+                              <button
+                                key={actIdx}
+                                type="button"
+                                onClick={() => handleActionClick(action)}
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-2 px-2.5 py-1 text-[11px] font-medium text-foreground transition-colors hover:border-primary hover:text-primary active:scale-95"
+                              >
+                                <ActionIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                                <span>{action.label.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D]+\s*/u, "")}</span>
+                                <ArrowUpRight className="size-2.5 text-muted-foreground" aria-hidden="true" />
+                              </button>
+                            );
+                          })}
                         </div>
                       )}
 
                       {/* Bottom Meta row with timestamp & speech reader */}
-                      <div className="flex items-center justify-between px-1 text-[10px] text-muted-foreground font-mono">
+                      <div className="flex items-center justify-between px-1 text-[10px] text-meta">
                         <span>{msg.timestamp}</span>
 
                         {msg.sender === "bot" && (
@@ -484,17 +519,17 @@ export function PortfolioChatbot() {
                             type="button"
                             onClick={() => handleSpeak(msg.id, msg.text)}
                             title={speakingMsgId === msg.id ? "Stop Speaking" : "Read Aloud"}
-                            className="flex items-center gap-1 hover:text-primary-bright transition-colors"
+                            className="flex items-center gap-1 hover:text-primary transition-colors"
                           >
                             {speakingMsgId === msg.id ? (
                               <>
-                                <VolumeX className="size-3 text-primary-bright animate-pulse" />
-                                <span className="text-[9px] text-primary-bright">Stop</span>
+                                <VolumeX className="size-3 text-primary" />
+                                <span className="text-[10px] text-primary">Stop</span>
                               </>
                             ) : (
                               <>
                                 <Volume2 className="size-3" />
-                                <span className="text-[9px]">Listen</span>
+                                <span className="text-[10px]">Listen</span>
                               </>
                             )}
                           </button>
@@ -507,14 +542,14 @@ export function PortfolioChatbot() {
 
               {isTyping && (
                 <div className="flex items-center gap-2 text-muted-foreground">
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary-bright">
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 text-muted-foreground">
                     <Bot className="size-3.5" />
                   </span>
                   <div className="flex items-center gap-1 rounded-xl border border-border bg-surface px-3 py-2">
-                    <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.3s]" />
-                    <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.15s]" />
-                    <span className="size-1.5 animate-bounce rounded-full bg-primary" />
-                    <span className="ml-2 font-mono text-[10px] text-primary-bright">Thinking...</span>
+                    <span className="size-1.5 animate-bounce rounded-full bg-meta [animation-delay:-0.3s]" />
+                    <span className="size-1.5 animate-bounce rounded-full bg-meta [animation-delay:-0.15s]" />
+                    <span className="size-1.5 animate-bounce rounded-full bg-meta" />
+                    <span className="ml-2 text-xs text-meta">Thinking...</span>
                   </div>
                 </div>
               )}
@@ -524,9 +559,9 @@ export function PortfolioChatbot() {
 
             {/* Quick Starter Chips */}
             {messages.length <= 2 && !isTyping && (
-              <div className="border-t border-border/60 bg-surface/40 p-2.5">
-                <p className="mb-1.5 px-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground flex items-center gap-1">
-                  <Lightbulb className="size-3 text-primary" />
+              <div className="border-t border-border bg-surface p-2.5">
+                <p className="mb-1.5 px-1 text-[11px] font-medium text-meta flex items-center gap-1">
+                  <Lightbulb className="size-3 text-muted-foreground" />
                   Suggested questions:
                 </p>
                 <div className="flex flex-wrap gap-1.5">

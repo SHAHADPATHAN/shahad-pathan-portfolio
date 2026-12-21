@@ -17,7 +17,7 @@ export function SocialLinks({ className }: { className?: string }) {
                 rel={isExternalWeb ? "noreferrer noopener" : undefined}
                 aria-label={link.label}
                 title={link.label}
-                className="flex size-10 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                className="flex size-10 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground transition-colors hover:border-border-strong hover:bg-surface-2 hover:text-primary"
               >
                 <Icon className="size-[18px]" aria-hidden="true" />
               </a>

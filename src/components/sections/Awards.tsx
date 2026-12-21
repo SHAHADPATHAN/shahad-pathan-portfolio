@@ -3,7 +3,7 @@ import {
   Award,
   ExternalLink,
   ShieldCheck,
-  Sparkles,
+  Code2,
   X,
   GraduationCap,
   Trophy,
@@ -41,7 +41,7 @@ import { cn } from "@/lib/utils";
 const categoryIconMap: Record<AwardItem["category"], typeof Trophy> = {
   Award: Trophy,
   Certification: BookmarkCheck,
-  Hackathon: Sparkles,
+  Hackathon: Code2,
   Academic: GraduationCap,
 };
 
@@ -87,7 +87,7 @@ function CertificateCard({
     rafId.current = requestAnimationFrame(() => {
       card.style.transform = `perspective(800px) rotateX(${rX.toFixed(2)}deg) rotateY(${rY.toFixed(2)}deg) translateZ(0)`;
       if (glareRef.current) {
-        glareRef.current.style.background = `radial-gradient(circle at ${gx.toFixed(1)}% ${gy.toFixed(1)}%, rgba(255, 107, 0, 0.18), transparent 65%)`;
+        glareRef.current.style.background = `radial-gradient(circle at ${gx.toFixed(1)}% ${gy.toFixed(1)}%, rgba(255, 112, 37, 0.08), transparent 65%)`;
         glareRef.current.style.opacity = "1";
       }
     });
@@ -115,7 +115,7 @@ function CertificateCard({
         willChange: "transform",
         transformStyle: "preserve-3d",
       }}
-      className="surface-panel group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-surface/90 transition-all duration-300 hover:border-primary/50 hover:bg-surface-2 hover:shadow-[0_16px_40px_-16px_var(--glow)] select-none"
+      className="surface-panel group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-200 hover:border-border-strong hover:bg-surface-2 select-none"
     >
       {/* Glare overlay */}
       <div
@@ -141,8 +141,8 @@ function CertificateCard({
 
         {/* Badges */}
         <div className="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-1.5">
-          <span className="flex items-center gap-1 rounded-full border border-primary/30 bg-background/85 px-2.5 py-1 font-mono text-[10px] font-semibold text-primary-bright backdrop-blur-md shadow-sm">
-            <Icon className="size-3" aria-hidden="true" />
+          <span className="flex items-center gap-1 rounded-full border border-border bg-background/85 px-2.5 py-1 text-[11px] font-medium text-foreground backdrop-blur-md">
+            <Icon className="size-3 text-muted-foreground" aria-hidden="true" />
             <span>{item.badgeText ?? item.category}</span>
           </span>
           {item.documents && item.documents.length > 1 && (
@@ -154,8 +154,8 @@ function CertificateCard({
         </div>
 
         <div className="absolute top-3 right-3 z-10">
-          <span className="flex items-center gap-1 rounded-full border border-emerald-500/30 bg-background/85 px-2.5 py-1 font-mono text-[10px] font-semibold text-emerald-400 backdrop-blur-md shadow-sm">
-            <ShieldCheck className="size-3 text-emerald-400" aria-hidden="true" />
+          <span className="flex items-center gap-1 rounded-full border border-border bg-background/85 px-2.5 py-1 text-[11px] font-medium text-muted-foreground backdrop-blur-md">
+            <ShieldCheck className="size-3 text-availability" aria-hidden="true" />
             <span>Verified</span>
           </span>
         </div>
@@ -205,19 +205,19 @@ function CertificateCard({
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-xs font-medium tracking-wide text-primary-bright truncate">
+          <p className="text-xs font-medium text-heading-secondary truncate">
             {item.organization}
           </p>
-          <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
+          <span className="shrink-0 text-xs font-normal text-meta">
             {activeDoc?.issueDate ?? item.issueDate}
           </span>
         </div>
 
-        <h3 className="mt-2 font-display text-base font-semibold text-foreground transition-colors group-hover:text-primary-bright sm:text-lg line-clamp-2">
+        <h3 className="mt-2 font-display text-base font-semibold text-foreground transition-colors group-hover:text-primary sm:text-lg line-clamp-2">
           {item.title}
         </h3>
 
-        <p className="mt-3 flex-1 text-xs leading-relaxed text-muted-foreground sm:text-sm line-clamp-3">
+        <p className="mt-3 flex-1 text-xs font-normal leading-[1.6] text-muted-foreground sm:text-sm line-clamp-3">
           {activeDoc?.description ?? item.description}
         </p>
 
@@ -227,13 +227,13 @@ function CertificateCard({
             {item.skills.slice(0, 3).map((skill) => (
               <span
                 key={skill}
-                className="rounded-md border border-border/80 bg-surface px-2 py-0.5 font-mono text-[10px] text-foreground/80"
+                className="rounded-md border border-border bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-body"
               >
                 {skill}
               </span>
             ))}
             {item.skills.length > 3 && (
-              <span className="rounded-md border border-border/80 bg-surface/50 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+              <span className="rounded-md border border-border bg-surface-2 px-1.5 py-0.5 text-[11px] font-medium text-meta">
                 +{item.skills.length - 3}
               </span>
             )}
@@ -241,25 +241,25 @@ function CertificateCard({
         ) : null}
 
         {/* Bottom Actions */}
-        <div className="mt-5 flex items-center justify-between gap-2 border-t border-border/70 pt-4">
+        <div className="mt-5 flex items-center justify-between gap-2 border-t border-border pt-4">
           {displayCredId ? (
             <button
               type="button"
               onClick={() => displayCredId && onCopyId(displayCredId)}
               title="Click to copy Credential ID"
-              className="group/id inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground"
+              className="group/id inline-flex items-center gap-1.5 font-mono text-[11px] text-meta transition-colors hover:text-foreground"
             >
               {isCopied ? (
-                <Check className="size-3.5 text-emerald-400" />
+                <Check className="size-3.5 text-availability" />
               ) : (
-                <Copy className="size-3.5 transition-transform group-hover/id:scale-110 text-muted-foreground/80" />
+                <Copy className="size-3.5 text-muted-foreground" />
               )}
               <span className="max-w-[110px] truncate text-[10px] sm:max-w-[130px]">
                 {isCopied ? "ID Copied!" : displayCredId}
               </span>
             </button>
           ) : (
-            <span className="font-mono text-[10px] text-muted-foreground">
+            <span className="text-xs font-normal text-meta">
               Institutional Record
             </span>
           )}
@@ -268,7 +268,7 @@ function CertificateCard({
             <button
               type="button"
               onClick={() => onView(item, activeDocIndex)}
-              className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary-bright"
+              className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-2 px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-border-strong hover:text-primary"
             >
               <Eye className="size-3.5" aria-hidden="true" />
               <span>View</span>
@@ -277,7 +277,7 @@ function CertificateCard({
             <button
               type="button"
               onClick={() => onVerify(item, activeDocIndex)}
-              className="inline-flex items-center gap-1 rounded-lg bg-primary/15 border border-primary/30 px-2.5 py-1.5 text-xs font-medium text-primary-bright transition-all hover:bg-primary hover:text-primary-foreground hover:shadow-sm"
+              className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground hover:border-primary"
             >
               <span>Verify</span>
               <ExternalLink className="size-3.5" aria-hidden="true" />
@@ -356,9 +356,9 @@ export function Awards() {
         <style>
           * { margin: 0; padding: 0; box-sizing: border-box; }
           body {
-            background-color: #09090b;
-            color: #f4f4f5;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            font-family: Inter, system-ui, -apple-system, sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -368,12 +368,11 @@ export function Awards() {
             align-items: center;
             justify-content: space-between;
             padding: 12px 20px;
-            background: rgba(18, 18, 22, 0.96);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: #141414;
+            border-bottom: 1px solid #292929;
             position: sticky;
             top: 0;
             z-index: 10;
-            backdrop-filter: blur(12px);
           }
           .brand {
             display: flex;
@@ -384,15 +383,14 @@ export function Awards() {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #ff6b00 0%, #ff3b00 100%);
-            color: #ffffff;
+            background: #ff7025;
+            color: #111111;
             border-radius: 8px;
             width: 34px;
             height: 34px;
             font-size: 14px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            box-shadow: 0 4px 12px rgba(255, 107, 0, 0.35);
+            font-weight: 700;
+            letter-spacing: -0.02em;
           }
           .title-area {
             display: flex;
@@ -400,13 +398,12 @@ export function Awards() {
           }
           .title {
             font-size: 14px;
-            font-weight: 700;
-            color: #ffffff;
+            font-weight: 600;
+            color: #f5f5f5;
           }
           .org {
             font-size: 12px;
-            color: #a1a1aa;
-            font-family: monospace;
+            color: #949494;
           }
           .actions {
             display: flex;
@@ -414,8 +411,8 @@ export function Awards() {
             gap: 10px;
           }
           .btn {
-            background: #ff6b00;
-            color: #ffffff;
+            background: #ff7025;
+            color: #111111;
             border: none;
             padding: 8px 16px;
             border-radius: 8px;
@@ -426,11 +423,10 @@ export function Awards() {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: background 0.15s, transform 0.1s;
+            transition: background 0.15s;
           }
           .btn:hover {
-            background: #ff8533;
-            transform: translateY(-1px);
+            background: #ff8a4c;
           }
           .main-view {
             flex: 1;
@@ -667,18 +663,8 @@ export function Awards() {
   return (
     <section
       id="awards"
-      className="relative scroll-mt-24 border-t border-border py-20 lg:py-28 overflow-hidden"
+      className="relative scroll-mt-24 py-20 lg:py-28 overflow-hidden"
     >
-      {/* Background Decorative Ambient Glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -right-60 size-[500px] rounded-full bg-primary/5 blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 -left-60 size-[500px] rounded-full bg-primary/5 blur-[120px]"
-      />
-
       <Container>
         {/* Section Header & Credibility Badges */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -691,16 +677,16 @@ export function Awards() {
 
             {/* Quick Stat Highlights */}
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-400">
-                <ShieldCheck className="size-3.5" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground">
+                <ShieldCheck className="size-3.5 text-availability" />
                 <span>{awards.length} Verified Credentials</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-muted-foreground">
-                <BookmarkCheck className="size-3.5 text-primary-bright" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-meta">
+                <BookmarkCheck className="size-3.5 text-muted-foreground" />
                 <span>IIT Guwahati • NHAI • Oracle • IBM • AWS • Cisco</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-muted-foreground">
-                <GraduationCap className="size-3.5 text-primary-bright" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-meta">
+                <GraduationCap className="size-3.5 text-muted-foreground" />
                 <span>Govt / ISRO Tutors</span>
               </span>
             </div>
@@ -765,7 +751,7 @@ export function Awards() {
         </div>
 
         {/* Filter Pills & Live Search Input */}
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-y border-border/60 py-4">
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between py-2">
           {/* Domain Filter Pills */}
           <div
             role="group"
@@ -781,10 +767,10 @@ export function Awards() {
                   onClick={() => setActiveFilter(domain)}
                   aria-pressed={active}
                   className={cn(
-                    "rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-150 sm:text-xs",
+                    "rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-150",
                     active
-                      ? "bg-primary text-primary-foreground shadow-[0_0_12px_var(--glow)] font-semibold"
-                      : "border border-border bg-surface/80 text-muted-foreground hover:border-border-strong hover:text-foreground",
+                      ? "bg-primary text-primary-foreground font-semibold"
+                      : "border border-border bg-surface text-muted-foreground hover:border-border-strong hover:text-foreground",
                   )}
                 >
                   {domain}
@@ -801,7 +787,7 @@ export function Awards() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search skill, issuer, title..."
-              className="w-full rounded-xl border border-border bg-surface/80 pl-9 pr-8 py-1.5 font-mono text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              className="w-full rounded-xl border border-border bg-surface pl-9 pr-8 py-1.5 text-xs text-foreground placeholder:text-meta focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
             />
             {searchQuery && (
               <button
@@ -887,12 +873,12 @@ export function Awards() {
                   <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-border" />
                   {/* Interactive Progress Indicator with Glow */}
                   <div
-                    className="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_10px_var(--glow)] transition-[width] duration-75 group-hover/track:bg-primary-bright"
+                    className="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-primary transition-[width] duration-75 group-hover/track:bg-primary-bright"
                     style={{ width: `${Math.max(scrollProgress, 8)}%` }}
                   />
                 </div>
 
-                <span className="font-mono text-[11px] text-muted-foreground shrink-0 min-w-[45px] text-right">
+                <span className="text-xs font-medium text-meta shrink-0 min-w-[45px] text-right">
                   {activeIndex + 1} / {filteredAwards.length}
                 </span>
               </div>
@@ -961,7 +947,7 @@ export function Awards() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="viewer-modal-title"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-2 backdrop-blur-2xl sm:p-4 md:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 p-2 backdrop-blur-md sm:p-4 md:p-6"
             onClick={() => setSelectedAward(null)}
           >
             <motion.div
@@ -971,14 +957,15 @@ export function Awards() {
               exit={{ scale: 0.96, opacity: 0 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-border/80 bg-surface/95 shadow-2xl backdrop-blur-xl lg:flex-row"
+              className="relative flex h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-border-strong dark:border-white/15 bg-surface/45 shadow-[0_24px_80px_rgba(0,0,0,0.35)] backdrop-blur-2xl lg:flex-row"
+              style={{ WebkitBackdropFilter: "blur(24px)" }}
             >
               {/* Modal Top Bar (Mobile Close & Tab Navigation) */}
-              <div className="flex flex-col border-b border-border bg-surface-2/95 p-3 lg:hidden shrink-0 gap-2.5">
+              <div className="flex flex-col border-b border-border/60 dark:border-white/10 bg-surface/30 p-3 backdrop-blur-xl lg:hidden shrink-0 gap-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 min-w-0">
-                    <ShieldCheck className="size-4 text-emerald-400 shrink-0" />
-                    <span className="font-mono text-xs font-semibold uppercase text-emerald-400 truncate">
+                    <ShieldCheck className="size-4 text-availability shrink-0" />
+                    <span className="text-xs font-medium text-foreground truncate">
                       {selectedAward.badgeText ?? "Official Certificate"}
                     </span>
                   </div>
@@ -1026,7 +1013,7 @@ export function Awards() {
               {/* Left/Main: Certificate Image Viewer with Zoom & Controls */}
               <div
                 className={cn(
-                  "relative flex flex-1 flex-col items-center justify-center overflow-hidden bg-black/90 p-3 sm:p-6 min-h-0",
+                  "relative flex flex-1 flex-col items-center justify-center overflow-hidden bg-transparent p-3 sm:p-6 min-h-0",
                   modalTab === "details" && "hidden lg:flex",
                 )}
               >
@@ -1158,7 +1145,7 @@ export function Awards() {
               {/* Right: Certificate Information & Verification Metadata Panel */}
               <div
                 className={cn(
-                  "relative flex w-full flex-col justify-between overflow-y-auto border-t border-border bg-surface p-5 sm:p-8 lg:w-[420px] lg:border-t-0 lg:border-l flex-1 lg:flex-initial",
+                  "relative flex w-full flex-col justify-between overflow-y-auto border-t border-border/60 dark:border-white/12 bg-surface/30 p-5 sm:p-8 lg:w-[420px] lg:border-t-0 lg:border-l flex-1 lg:flex-initial",
                   modalTab === "image" && "hidden lg:flex",
                 )}
               >
@@ -1187,9 +1174,9 @@ export function Awards() {
                   </button>
 
                   {/* Verified Header Badge */}
-                  <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-emerald-400">
-                    <ShieldCheck className="size-4" />
-                    <span className="font-mono text-[11px] font-semibold tracking-wider uppercase">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-2 px-3 py-1 text-foreground">
+                    <ShieldCheck className="size-4 text-availability" />
+                    <span className="text-xs font-medium">
                       Verified Credential
                     </span>
                   </div>
@@ -1197,12 +1184,12 @@ export function Awards() {
                   {/* Title & Organization */}
                   <h3
                     id="viewer-modal-title"
-                    className="mt-4 font-display text-xl font-bold text-foreground sm:text-2xl"
+                    className="mt-4 font-display text-xl font-semibold text-foreground sm:text-2xl"
                   >
                     {selectedAward.title}
                   </h3>
 
-                  <p className="mt-1 font-mono text-sm font-medium text-primary-bright">
+                  <p className="mt-1 text-sm font-medium text-muted-foreground">
                     {selectedAward.organization}
                   </p>
 
@@ -1252,12 +1239,12 @@ export function Awards() {
                   )}
 
                   {/* Metadata Spec Table */}
-                  <dl className="mt-6 divide-y divide-border rounded-2xl border border-border bg-surface-2/60 p-4 text-xs">
+                  <dl className="mt-6 divide-y divide-border/60 dark:divide-white/10 rounded-2xl border border-border/60 dark:border-white/12 bg-background/25 dark:bg-white/[0.04] p-4 text-xs backdrop-blur-md">
                     <div className="flex items-center justify-between py-2">
-                      <dt className="font-mono text-[11px] uppercase text-muted-foreground">
+                      <dt className="text-xs font-medium text-meta">
                         Credential ID
                       </dt>
-                      <dd className="flex items-center gap-2 font-mono font-semibold text-foreground">
+                      <dd className="flex items-center gap-2 font-mono font-medium text-foreground">
                         <span className="max-w-[170px] truncate">
                           {currentCredentialId ?? "INSTITUTIONAL"}
                         </span>
@@ -1272,7 +1259,7 @@ export function Awards() {
                             className="text-muted-foreground hover:text-foreground"
                           >
                             {copiedId === currentCredentialId ? (
-                              <Check className="size-3.5 text-emerald-400" />
+                              <Check className="size-3.5 text-availability" />
                             ) : (
                               <Copy className="size-3.5" />
                             )}
@@ -1282,7 +1269,7 @@ export function Awards() {
                     </div>
 
                     <div className="flex items-center justify-between py-2">
-                      <dt className="font-mono text-[11px] uppercase text-muted-foreground">
+                      <dt className="text-xs font-medium text-meta">
                         Domain
                       </dt>
                       <dd className="font-medium text-foreground">
@@ -1291,7 +1278,7 @@ export function Awards() {
                     </div>
 
                     <div className="flex items-center justify-between py-2">
-                      <dt className="font-mono text-[11px] uppercase text-muted-foreground">
+                      <dt className="text-xs font-medium text-meta">
                         Issue Date
                       </dt>
                       <dd className="font-medium text-foreground">
@@ -1301,7 +1288,7 @@ export function Awards() {
 
                     {selectedAward.signatory && (
                       <div className="flex items-center justify-between py-2">
-                        <dt className="font-mono text-[11px] uppercase text-muted-foreground">
+                        <dt className="text-xs font-medium text-meta">
                           Signatory
                         </dt>
                         <dd className="max-w-[200px] truncate text-right font-medium text-foreground">
@@ -1311,7 +1298,7 @@ export function Awards() {
                     )}
 
                     <div className="flex items-center justify-between py-2">
-                      <dt className="font-mono text-[11px] uppercase text-muted-foreground">
+                      <dt className="text-xs font-medium text-meta">
                         Holder
                       </dt>
                       <dd className="font-medium text-foreground">Shahad Pathan</dd>
@@ -1319,20 +1306,20 @@ export function Awards() {
                   </dl>
 
                   {/* Description */}
-                  <p className="mt-4 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                  <p className="mt-4 text-xs leading-[1.6] text-muted-foreground sm:text-sm">
                     {currentDescription}
                   </p>
 
                   {/* Skills Tags */}
                   <div className="mt-4">
-                    <p className="font-mono text-[11px] uppercase text-muted-foreground">
+                    <p className="text-xs font-medium text-meta">
                       Skills &amp; Competencies
                     </p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {selectedAward.skills.map((skill) => (
                         <span
                           key={skill}
-                          className="rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-foreground"
+                          className="rounded-md border border-border bg-surface-2 px-2.5 py-1 text-xs font-medium text-body"
                         >
                           {skill}
                         </span>
@@ -1394,7 +1381,7 @@ export function Awards() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="verify-dialog-title"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 p-4 backdrop-blur-xl sm:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 p-4 backdrop-blur-md sm:p-6"
             onClick={() => setVerificationAward(null)}
           >
             <motion.div
@@ -1403,7 +1390,8 @@ export function Awards() {
               exit={{ scale: 0.95, opacity: 0, y: 15 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
               onClick={(e) => e.stopPropagation()}
-              className="surface-panel glow-orange relative w-full max-w-lg overflow-hidden rounded-3xl p-6 sm:p-8"
+              className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-border-strong dark:border-white/15 bg-surface/45 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.35)] backdrop-blur-2xl sm:p-8"
+              style={{ WebkitBackdropFilter: "blur(24px)" }}
             >
               {/* Close Button */}
               <button
@@ -1416,21 +1404,21 @@ export function Awards() {
               </button>
 
               {/* Verified Header Badge */}
-              <div className="flex w-fit items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-emerald-400">
-                <ShieldCheck className="size-4" aria-hidden="true" />
-                <span className="font-mono text-xs font-semibold tracking-wider uppercase">
+              <div className="flex w-fit items-center gap-2 rounded-full border border-border bg-surface-2 px-3.5 py-1.5 text-foreground">
+                <ShieldCheck className="size-4 text-availability" aria-hidden="true" />
+                <span className="text-xs font-medium">
                   Verified Credential Record
                 </span>
               </div>
 
               <h3
                 id="verify-dialog-title"
-                className="mt-4 font-display text-xl font-bold text-foreground sm:text-2xl"
+                className="mt-4 font-display text-xl font-semibold text-foreground sm:text-2xl"
               >
                 {currentVTitle}
               </h3>
 
-              <p className="mt-1 font-mono text-sm text-primary-bright">
+              <p className="mt-1 text-sm font-medium text-muted-foreground">
                 {verificationAward.organization}
               </p>
 
@@ -1457,12 +1445,12 @@ export function Awards() {
               )}
 
               {/* Metadata Spec Sheet */}
-              <dl className="mt-6 divide-y divide-border rounded-xl border border-border bg-surface/50 p-4 text-xs sm:text-sm">
+              <dl className="mt-6 divide-y divide-border rounded-xl border border-border bg-background/40 p-4 text-xs sm:text-sm">
                 <div className="flex items-center justify-between py-2">
-                  <dt className="font-mono text-[11px] uppercase text-muted-foreground">
+                  <dt className="text-xs font-medium text-meta">
                     Credential ID
                   </dt>
-                  <dd className="flex items-center gap-2 font-mono font-semibold text-foreground">
+                  <dd className="flex items-center gap-2 font-mono font-medium text-foreground">
                     <span>{currentVCredId ?? "VERIFIED"}</span>
                     {currentVCredId && (
                       <button
@@ -1475,7 +1463,7 @@ export function Awards() {
                         className="text-muted-foreground hover:text-foreground"
                       >
                         {copiedId === currentVCredId ? (
-                          <Check className="size-3.5 text-emerald-400" />
+                          <Check className="size-3.5 text-availability" />
                         ) : (
                           <Copy className="size-3.5" />
                         )}
@@ -1484,19 +1472,19 @@ export function Awards() {
                   </dd>
                 </div>
                 <div className="flex items-center justify-between py-2">
-                  <dt className="font-mono text-[11px] uppercase text-muted-foreground">
+                  <dt className="text-xs font-medium text-meta">
                     Category
                   </dt>
                   <dd className="text-foreground">{verificationAward.category}</dd>
                 </div>
                 <div className="flex items-center justify-between py-2">
-                  <dt className="font-mono text-[11px] uppercase text-muted-foreground">
+                  <dt className="text-xs font-medium text-meta">
                     Issue Date
                   </dt>
                   <dd className="text-foreground">{currentVIssueDate}</dd>
                 </div>
                 <div className="flex items-center justify-between py-2">
-                  <dt className="font-mono text-[11px] uppercase text-muted-foreground">
+                  <dt className="text-xs font-medium text-meta">
                     Holder
                   </dt>
                   <dd className="font-medium text-foreground">Shahad Pathan</dd>

@@ -24,10 +24,10 @@ export function ProjectResults({ project }: { project: Project }) {
               {results.map((result, i) => (
                 <ScrollReveal key={i} delay={0.06 * i}>
                   <div className="surface-panel flex items-start gap-3.5 rounded-xl p-5 transition-colors hover:border-border-strong">
-                    <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary-bright">
+                    <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-2 border border-border text-primary">
                       <Check className="size-3.5" aria-hidden="true" />
                     </span>
-                    <p className="text-sm leading-relaxed text-foreground/90">{result}</p>
+                    <p className="text-sm leading-[1.6] text-body">{result}</p>
                   </div>
                 </ScrollReveal>
               ))}
@@ -35,7 +35,7 @@ export function ProjectResults({ project }: { project: Project }) {
           ) : (
             <ScrollReveal>
               <div className="surface-panel flex items-center gap-4 rounded-2xl border border-dashed border-border p-6 text-muted-foreground sm:p-8">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-primary-bright">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-2 text-muted-foreground">
                   <Award className="size-5" aria-hidden="true" />
                 </span>
                 <div>

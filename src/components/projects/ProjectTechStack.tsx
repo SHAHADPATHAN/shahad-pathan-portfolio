@@ -13,6 +13,7 @@ export function ProjectTechStack({ project }: { project: Project }) {
         <SectionHeading
           eyebrow="Technology Stack"
           title="Tools & frameworks used"
+          accent="frameworks"
           description="Technologies selected specifically for the architecture and performance requirements of this project."
         />
 
@@ -31,17 +32,17 @@ export function ProjectTechStack({ project }: { project: Project }) {
                 >
                   <span
                     className={cn(
-                      "flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-primary-bright transition-colors",
-                      !isPlaceholder && "group-hover:border-primary/40",
+                      "flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 text-muted-foreground transition-colors",
+                      !isPlaceholder && "group-hover:text-primary",
                     )}
                   >
                     <Code2 className="size-4" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate font-mono text-xs font-medium text-foreground sm:text-sm">
+                    <p className="truncate text-xs font-medium text-foreground sm:text-sm">
                       {tech}
                     </p>
-                    <span className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                    <span className="text-[11px] font-medium text-meta">
                       {isPlaceholder ? "Pending" : "Integrated"}
                     </span>
                   </div>

@@ -82,7 +82,7 @@ export function ProjectGallery({ project }: { project: Project }) {
                   </span>
                 </div>
                 {item.caption ? (
-                  <figcaption className="absolute inset-x-0 bottom-0 border-t border-border/60 bg-surface/90 px-4 py-2 font-mono text-[11px] text-muted-foreground backdrop-blur-md">
+                  <figcaption className="absolute inset-x-0 bottom-0 border-t border-border bg-surface/95 px-4 py-2 text-xs font-medium text-muted-foreground backdrop-blur-md">
                     {item.caption}
                   </figcaption>
                 ) : null}
@@ -161,7 +161,7 @@ export function ProjectGallery({ project }: { project: Project }) {
                 <span className="text-foreground">
                   {galleryItems[selectedIdx].caption ?? galleryItems[selectedIdx].alt}
                 </span>
-                <span className="font-mono text-muted-foreground">
+                <span className="text-xs font-medium text-meta">
                   {selectedIdx + 1} / {galleryItems.length}
                 </span>
               </div>

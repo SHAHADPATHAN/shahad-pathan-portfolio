@@ -39,14 +39,14 @@ export function ProjectChallenges({ project }: { project: Project }) {
                 {/* Challenge Column */}
                 <div className="pb-6 lg:border-r lg:border-border lg:pr-8 lg:pb-0">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex size-7 items-center justify-center rounded-lg border border-destructive/30 bg-destructive/10 text-destructive">
+                    <span className="flex size-7 items-center justify-center rounded-lg border border-border bg-surface-2 text-muted-foreground">
                       <AlertTriangle className="size-4" aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-xs font-semibold tracking-wider text-destructive uppercase">
+                    <span className="text-xs font-medium text-meta">
                       Challenge 0{i + 1}
                     </span>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-foreground/90 sm:text-base">
+                  <p className="mt-4 text-sm leading-[1.6] text-body sm:text-base">
                     {item.challenge}
                   </p>
                 </div>
@@ -54,14 +54,14 @@ export function ProjectChallenges({ project }: { project: Project }) {
                 {/* Solution Column */}
                 <div className="pt-6 border-t border-border lg:border-t-0 lg:pt-0 lg:pl-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex size-7 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary-bright">
+                    <span className="flex size-7 items-center justify-center rounded-lg border border-border bg-surface-2 text-primary">
                       <CheckCircle className="size-4" aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-xs font-semibold tracking-wider text-primary-bright uppercase">
+                    <span className="text-xs font-medium text-primary">
                       Resolution
                     </span>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  <p className="mt-4 text-sm leading-[1.6] text-muted-foreground sm:text-base">
                     {item.solution}
                   </p>
                 </div>

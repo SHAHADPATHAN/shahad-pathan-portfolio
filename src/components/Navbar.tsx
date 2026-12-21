@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { Menu, X, FileText, ArrowUpRight } from "lucide-react";
+import { Menu, X, FileText } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Container } from "@/components/ui/container";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { BrandLogo } from "@/components/BrandLogo";
 import { navItems, isRouteHref } from "@/data/navigation";
@@ -19,7 +18,6 @@ export function Navbar() {
   const routerState = useRouterState();
   const isHomepage = routerState.location.pathname === "/";
 
-  // Precision scroll spy
   useEffect(() => {
     if (!isHomepage) {
       setActive("");
@@ -30,25 +28,21 @@ export function Navbar() {
       const scrollY = window.scrollY;
       setScrolled(scrollY > 12);
 
-      // If user just clicked a nav item, ignore scroll events until scroll settles
       if (isClickingRef.current) return;
 
       const docHeight = document.documentElement.scrollHeight;
       const windowHeight = window.innerHeight;
 
-      // 1. Bottom of page -> activate Contact
       if (windowHeight + scrollY >= docHeight - 120) {
         setActive("contact");
         return;
       }
 
-      // 2. Top of page -> clear or top
       if (scrollY < 120) {
         setActive("");
         return;
       }
 
-      // 3. Find section that occupies the focus viewport zone
       const sectionIds = ["about", "skills", "projects", "experience", "education", "awards", "resume", "contact"];
       let bestSection = "";
       let minDistance = Infinity;
@@ -90,7 +84,6 @@ export function Navbar() {
       e.preventDefault();
       setActive(sectionId);
 
-      // Lock scroll spy temporarily for smooth animation
       isClickingRef.current = true;
       if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
       clickTimeoutRef.current = setTimeout(() => {
@@ -99,7 +92,7 @@ export function Navbar() {
 
       const el = document.getElementById(sectionId);
       if (el) {
-        const yOffset = -70; // Account for fixed navbar height
+        const yOffset = -80;
         const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
         window.scrollTo({ top: y, behavior: "smooth" });
       }
@@ -108,13 +101,18 @@ export function Navbar() {
   };
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl transition-all duration-200",
-        scrolled ? "shadow-md shadow-black/20" : "",
-      )}
-    >
-      <Container className="flex h-16 items-center justify-between gap-6 lg:h-[72px]">
+    <header className="pointer-events-none fixed inset-x-0 top-3.5 sm:top-4 z-50 px-3 sm:px-6">
+      {/* Floating Frosted Glass Pill */}
+      <div
+        className={cn(
+          "pointer-events-auto mx-auto flex h-14 w-full max-w-[1160px] items-center justify-between gap-3 rounded-full border border-border-strong dark:border-white/12 bg-surface/72 px-4 sm:px-5 backdrop-blur-xl transition-shadow duration-200 lg:h-[58px] lg:w-fit lg:max-w-full lg:gap-5",
+          scrolled
+            ? "shadow-[0_14px_42px_rgba(0,0,0,0.45)]"
+            : "shadow-[0_8px_28px_rgba(0,0,0,0.28)]",
+        )}
+        style={{ WebkitBackdropFilter: "blur(20px)" }}
+      >
+        {/* Brand */}
         <a
           href="/#top"
           onClick={(e) => {
@@ -124,51 +122,55 @@ export function Navbar() {
               window.scrollTo({ top: 0, behavior: "smooth" });
             }
           }}
-          className="transition-opacity hover:opacity-95"
+          className="shrink-0 whitespace-nowrap transition-opacity hover:opacity-90"
         >
-          <BrandLogo size="md" showStatus={true} showSubtitle={false} />
+          <BrandLogo size="sm" showStatus={false} showSubtitle={false} />
         </a>
 
-        {/* Desktop Navigation */}
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+        {/* Desktop Links with Sliding Orange Active Pill */}
+        <nav aria-label="Main" className="hidden shrink-0 lg:block">
+          <ul className="flex items-center gap-0.5">
             {navItems.map((item) => {
               const isActive = item.sectionId ? active === item.sectionId : false;
               const isRoute = isRouteHref(item.href);
+              const linkClass = cn(
+                "relative inline-flex items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150",
+                isActive
+                  ? "text-primary-foreground font-semibold"
+                  : "text-muted-foreground hover:text-foreground",
+              );
+
+              const content = (
+                <>
+                  {isActive && (
+                    <motion.span
+                      layoutId="navbar-active-pill"
+                      transition={
+                        reduced
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 420, damping: 34 }
+                      }
+                      className="absolute inset-0 -z-10 rounded-full bg-primary"
+                    />
+                  )}
+                  <span>{item.label}</span>
+                </>
+              );
 
               return (
-                <li key={item.href}>
+                <li key={item.href} className="flex items-center">
                   {isRoute ? (
-                    <Link
-                      to={item.href as "/"}
-                      className={cn(
-                        "relative rounded-md px-3.5 py-2 text-sm font-medium transition-colors duration-150",
-                        isActive
-                          ? "text-foreground font-semibold"
-                          : "text-muted-foreground hover:text-foreground",
-                      )}
-                    >
-                      {item.label}
-                      {isActive ? (
-                        <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-primary shadow-[0_0_8px_var(--glow)] transition-all duration-200" />
-                      ) : null}
+                    <Link to={item.href as "/"} className={linkClass}>
+                      {content}
                     </Link>
                   ) : (
                     <a
                       href={item.href}
                       onClick={(e) => handleNavClick(e, item.href, item.sectionId)}
                       aria-current={isActive ? "true" : undefined}
-                      className={cn(
-                        "relative rounded-md px-3.5 py-2 text-sm font-medium transition-colors duration-150",
-                        isActive
-                          ? "text-foreground font-semibold"
-                          : "text-muted-foreground hover:text-foreground",
-                      )}
+                      className={linkClass}
                     >
-                      {item.label}
-                      {isActive ? (
-                        <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-primary shadow-[0_0_8px_var(--glow)] transition-all duration-200" />
-                      ) : null}
+                      {content}
                     </a>
                   )}
                 </li>
@@ -177,118 +179,101 @@ export function Navbar() {
           </ul>
         </nav>
 
-        {/* Action Buttons & Theme Toggle */}
-        <div className="hidden items-center gap-3 lg:flex">
-          {/* Light / Dark Mode Toggle */}
-          <ThemeToggle />
-
+        {/* Right Desktop Controls */}
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+          <ThemeToggle className="size-9 rounded-full" />
           <a
             href={profile.resumeAvailable ? profile.resumePath : "#resume"}
             target={profile.resumeAvailable ? "_blank" : undefined}
             rel="noreferrer noopener"
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface/50 px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+            aria-label="Open Resume PDF"
+            title="Resume"
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-background/40 text-muted-foreground transition-colors hover:border-border-strong hover:text-primary"
           >
             <FileText className="size-4" aria-hidden="true" />
-            Resume
-          </a>
-          <a
-            href="/#contact"
-            onClick={(e) => handleNavClick(e, "/#contact", "contact")}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary-bright hover:shadow-glow"
-          >
-            Let&apos;s Talk
-            <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
         </div>
 
-        {/* Mobile Actions: Theme Toggle + Hamburger */}
-        <div className="flex items-center gap-2 lg:hidden">
-          <ThemeToggle />
+        {/* Mobile Actions */}
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <ThemeToggle className="size-9 rounded-full" />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="flex size-10 items-center justify-center rounded-lg border border-border text-foreground"
+            className="flex size-9 items-center justify-center rounded-full border border-border bg-background/40 text-foreground transition-colors hover:border-border-strong"
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
-      </Container>
+      </div>
 
-      {/* Mobile Menu Dropdown */}
+      {/* Mobile Floating Glass Menu Dropdown */}
       <AnimatePresence>
         {open ? (
           <motion.div
             id="mobile-nav"
-            initial={reduced ? { opacity: 1 } : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.15 }}
-            className="border-t border-border bg-background/95 backdrop-blur-xl lg:hidden"
+            initial={reduced ? { opacity: 1 } : { opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.16 }}
+            className="pointer-events-auto mx-auto mt-2.5 max-w-md overflow-hidden rounded-2xl border border-border-strong dark:border-white/12 bg-surface/85 p-3 shadow-[0_18px_50px_rgba(0,0,0,0.45)] backdrop-blur-2xl lg:hidden"
+            style={{ WebkitBackdropFilter: "blur(24px)" }}
           >
-            <Container className="flex flex-col gap-1 py-5">
+            <div className="flex flex-col gap-1">
               {navItems.map((item) => {
                 const isActive = item.sectionId ? active === item.sectionId : false;
                 const isRoute = isRouteHref(item.href);
+                const itemClass = cn(
+                  "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
+                  isActive
+                    ? "bg-primary text-primary-foreground font-semibold"
+                    : "text-muted-foreground hover:bg-surface-2 hover:text-foreground",
+                );
 
                 return isRoute ? (
                   <Link
                     key={item.href}
                     to={item.href as "/"}
                     onClick={() => setOpen(false)}
-                    className={cn(
-                      "flex items-center justify-between rounded-lg px-3 py-3 text-base transition-colors hover:bg-surface",
-                      isActive
-                        ? "font-semibold text-primary-bright bg-surface/60"
-                        : "text-muted-foreground hover:text-foreground",
-                    )}
+                    className={itemClass}
                   >
                     <span>{item.label}</span>
-                    {isActive ? (
-                      <span className="size-1.5 rounded-full bg-primary shadow-[0_0_6px_var(--glow)]" />
-                    ) : null}
                   </Link>
                 ) : (
                   <a
                     key={item.href}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href, item.sectionId)}
-                    className={cn(
-                      "flex items-center justify-between rounded-lg px-3 py-3 text-base transition-colors hover:bg-surface",
-                      isActive
-                        ? "font-semibold text-primary-bright bg-surface/60"
-                        : "text-muted-foreground hover:text-foreground",
-                    )}
+                    className={itemClass}
                   >
                     <span>{item.label}</span>
-                    {isActive ? (
-                      <span className="size-1.5 rounded-full bg-primary shadow-[0_0_6px_var(--glow)]" />
-                    ) : null}
                   </a>
                 );
               })}
 
-              <div className="mt-4 grid gap-3 border-t border-border pt-4">
+              <div className="mt-2 grid grid-cols-2 gap-2 border-t border-border pt-2.5">
                 <a
                   href={profile.resumeAvailable ? profile.resumePath : "#resume"}
+                  target={profile.resumeAvailable ? "_blank" : undefined}
+                  rel="noreferrer noopener"
                   onClick={() => setOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-border px-4 py-3 text-sm text-foreground"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-background/40 px-3 py-2.5 text-xs font-medium text-foreground"
                 >
-                  <FileText className="size-4" aria-hidden="true" />
+                  <FileText className="size-3.5" aria-hidden="true" />
                   Resume
                 </a>
                 <a
                   href="/#contact"
                   onClick={(e) => handleNavClick(e, "/#contact", "contact")}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground"
+                  className="inline-flex items-center justify-center rounded-xl bg-primary px-3 py-2.5 text-xs font-semibold text-primary-foreground"
                 >
                   Let&apos;s Talk
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
               </div>
-            </Container>
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>

@@ -52,14 +52,14 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       className={cn(
-        "group relative flex size-9 items-center justify-center rounded-xl border border-border bg-surface text-foreground transition-all duration-200 hover:border-primary hover:bg-surface-2 hover:text-primary-bright hover:shadow-glow active:scale-95",
+        "group relative flex size-9 items-center justify-center rounded-xl border border-border bg-surface text-muted-foreground transition-colors duration-200 hover:border-border-strong hover:bg-surface-2 hover:text-primary active:scale-95",
         className,
       )}
     >
       {theme === "dark" ? (
-        <Sun className="size-4 text-amber-400 transition-transform duration-300 group-hover:rotate-45" />
+        <Sun className="size-4 transition-transform duration-300 group-hover:rotate-45" />
       ) : (
-        <Moon className="size-4 text-primary-bright transition-transform duration-300 group-hover:-rotate-12" />
+        <Moon className="size-4 transition-transform duration-300 group-hover:-rotate-12" />
       )}
     </button>
   );

@@ -6,9 +6,9 @@
 
 /*
  * SHAHAD PATHAN — Design System
- * Dark-first premium developer aesthetic: black surfaces, orange accent, white text.
- * Also supports crisp, modern Light Mode.
- * All colors are oklch tokens. Never hardcode colors in components.
+ * Minimalist dark-first AI Engineer & Data Scientist aesthetic:
+ * Neutral charcoal surfaces, restrained single orange accent, high-contrast neutral typography.
+ * Includes a separate, properly contrasted Light Mode.
  */
 
 @theme inline {
@@ -25,6 +25,10 @@
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-heading-secondary: var(--heading-secondary);
+  --color-body: var(--body);
+  --color-meta: var(--meta);
+  --color-availability: var(--availability);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-card: var(--card);
@@ -47,73 +51,83 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --shadow-glow: 0 0 0 1px var(--border), 0 18px 60px -20px var(--glow);
-  --shadow-card: 0 1px 0 0 var(--border-strong) inset, 0 24px 60px -32px oklch(0 0 0 / 0.9);
+  --shadow-glow: 0 8px 24px -14px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 12px 32px -20px rgba(0, 0, 0, 0.65);
 }
 
 :root {
   --radius: 0.75rem;
 
-  /* Default Dark Mode Theme */
-  --background: oklch(0.145 0 0); /* #0A0A0A */
-  --foreground: oklch(1 0 0);
-  --surface: oklch(0.178 0 0); /* #111111 */
-  --surface-2: oklch(0.219 0 0); /* #181818 */
-  --card: oklch(0.178 0 0);
-  --card-foreground: oklch(1 0 0);
-  --popover: oklch(0.178 0 0);
-  --popover-foreground: oklch(1 0 0);
+  /* Global Dark Theme Colour System */
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --heading-secondary: #e5e5e5;
+  --body: #c4c4c4;
+  --muted-foreground: #a3a3a3;
+  --meta: #949494;
+  --availability: #34d399;
 
-  --primary: oklch(0.672 0.221 42.5); /* #FF6B00 */
-  --primary-foreground: oklch(0.145 0 0);
-  --primary-bright: oklch(0.735 0.183 51); /* #FF8A1F */
+  --surface: #141414;
+  --surface-2: #1c1c1c;
+  --card: #141414;
+  --card-foreground: #f5f5f5;
+  --popover: #141414;
+  --popover-foreground: #f5f5f5;
 
-  --secondary: oklch(0.219 0 0);
-  --secondary-foreground: oklch(1 0 0);
-  --muted: oklch(0.219 0 0);
-  --muted-foreground: oklch(0.708 0.014 286); /* #A1A1AA */
-  --accent: oklch(0.24 0 0);
-  --accent-foreground: oklch(1 0 0);
-  --destructive: oklch(0.6 0.22 25);
-  --destructive-foreground: oklch(1 0 0);
+  --primary: #ff7025;
+  --primary-foreground: #111111;
+  --primary-bright: #ff8a4c;
 
-  --border: oklch(1 0 0 / 0.08);
-  --border-strong: oklch(1 0 0 / 0.14);
-  --input: oklch(1 0 0 / 0.12);
-  --ring: oklch(0.672 0.221 42.5);
-  --glow: oklch(0.672 0.221 42.5 / 0.28);
+  --secondary: #1c1c1c;
+  --secondary-foreground: #f5f5f5;
+  --muted: #1c1c1c;
+  --accent: #1c1c1c;
+  --accent-foreground: #f5f5f5;
+  --destructive: #e5534b;
+  --destructive-foreground: #f5f5f5;
+
+  --border: #292929;
+  --border-strong: #3a3a3a;
+  --input: #292929;
+  --ring: #ff7025;
+  --glow: rgba(255, 112, 37, 0.14);
 }
 
-/* Light Mode Theme */
+/* Light Mode Theme — separately calibrated for crisp WCAG AA contrast */
 html.light,
 .light {
-  --background: oklch(0.985 0.002 90); /* Clean #FAFAFA */
-  --foreground: oklch(0.145 0 0); /* Deep charcoal text */
-  --surface: oklch(0.955 0.005 90); /* Elevated light cards #F4F4F5 */
-  --surface-2: oklch(0.92 0.005 90); /* Secondary light surface */
-  --card: oklch(0.955 0.005 90);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(0.985 0.002 90);
-  --popover-foreground: oklch(0.145 0 0);
+  --background: #faf9f7;
+  --foreground: #141414;
+  --heading-secondary: #262626;
+  --body: #3f3f3f;
+  --muted-foreground: #595959;
+  --meta: #666666;
+  --availability: #10b981;
 
-  --primary: oklch(0.62 0.22 40); /* Vibrant Orange */
-  --primary-foreground: oklch(0.99 0 0);
-  --primary-bright: oklch(0.56 0.22 40);
+  --surface: #ffffff;
+  --surface-2: #f3f2f0;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
 
-  --secondary: oklch(0.92 0.005 90);
-  --secondary-foreground: oklch(0.145 0 0);
-  --muted: oklch(0.92 0.005 90);
-  --muted-foreground: oklch(0.46 0.015 260); /* Readable dark slate */
-  --accent: oklch(0.90 0.005 90);
-  --accent-foreground: oklch(0.145 0 0);
-  --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.99 0 0);
+  --primary: #c24b0a;
+  --primary-foreground: #ffffff;
+  --primary-bright: #a33d06;
 
-  --border: oklch(0 0 0 / 0.09);
-  --border-strong: oklch(0 0 0 / 0.16);
-  --input: oklch(0 0 0 / 0.12);
-  --ring: oklch(0.62 0.22 40);
-  --glow: oklch(0.62 0.22 40 / 0.16);
+  --secondary: #f3f2f0;
+  --secondary-foreground: #141414;
+  --muted: #f3f2f0;
+  --accent: #edeae6;
+  --accent-foreground: #141414;
+  --destructive: #c53030;
+  --destructive-foreground: #ffffff;
+
+  --border: #e5e3e0;
+  --border-strong: #cfccc8;
+  --input: #d9d6d2;
+  --ring: #c24b0a;
+  --glow: rgba(194, 75, 10, 0.08);
 }
 
 @layer base {
@@ -125,19 +139,21 @@ html.light,
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
-    overflow-x: hidden;
-    max-width: 100vw;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
     background-color: var(--color-background);
-    color: var(--color-foreground);
+    color: var(--color-body);
     font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.6;
     font-feature-settings: "cv11", "ss01";
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.25s ease, color 0.25s ease;
-    overflow-x: hidden;
-    max-width: 100vw;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   h1,
@@ -145,7 +161,18 @@ html.light,
   h3,
   h4 {
     font-family: var(--font-display);
+    color: var(--color-foreground);
     letter-spacing: -0.02em;
+  }
+
+  h1,
+  h2 {
+    font-weight: 700;
+  }
+
+  h3,
+  h4 {
+    font-weight: 600;
   }
 
   ::selection {
@@ -172,41 +199,34 @@ html.light,
   }
 }
 
-/* Subtle technical grid backdrop */
+/* Disabled technical grid backdrop for a clean seamless surface */
 @utility grid-backdrop {
-  background-image:
-    linear-gradient(to right, oklch(1 0 0 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(1 0 0 / 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-image: none;
 }
 
 @utility text-gradient-warm {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-foreground) 0%,
-    var(--color-foreground) 45%,
-    var(--color-primary-bright) 100%
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  color: var(--color-foreground);
 }
 
 @utility surface-panel {
-  background: linear-gradient(180deg, oklch(1 0 0 / 0.03), transparent 40%), var(--color-surface);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
 }
 
 @utility glow-orange {
-  box-shadow: 0 20px 70px -30px var(--glow);
+  box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.55);
+}
+
+html.light .glow-orange {
+  box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.08);
 }
 
 @utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--color-primary-bright);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-meta);
 }
 
 /* Infinite Marquee Animation for Tech Ticker */
@@ -233,7 +253,11 @@ html.light,
 /* Custom Styled Scrollbar for Interactive Tracks */
 .scrollbar-portfolio {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 107, 0, 0.45) rgba(255, 255, 255, 0.05);
+  scrollbar-color: rgba(255, 112, 37, 0.35) rgba(255, 255, 255, 0.04);
+}
+
+html.light .scrollbar-portfolio {
+  scrollbar-color: rgba(194, 75, 10, 0.35) rgba(0, 0, 0, 0.05);
 }
 
 .scrollbar-portfolio::-webkit-scrollbar {
@@ -247,13 +271,13 @@ html.light,
 }
 
 .scrollbar-portfolio::-webkit-scrollbar-thumb {
-  background: rgba(255, 107, 0, 0.45);
+  background: rgba(255, 112, 37, 0.38);
   border-radius: 9999px;
   transition: background 0.2s ease;
 }
 
 .scrollbar-portfolio::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 107, 0, 0.75);
+  background: rgba(255, 138, 76, 0.65);
 }
 
 /* Hardware Acceleration & Mobile Performance Enhancements */
@@ -268,20 +292,17 @@ html.light,
 }
 
 @media (max-width: 768px) {
-  /* Prevent horizontal micro-overflows on mobile */
-  html, body {
-    overflow-x: hidden;
-    position: relative;
+  html,
+  body {
+    overflow-x: clip;
     width: 100%;
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Reduce costly blur overhead on budget mobile GPUs */
   .glow-orange {
-    box-shadow: 0 8px 24px -10px var(--glow);
+    box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.45);
   }
 
-  /* Smooth tap behavior without delay */
   * {
     -webkit-tap-highlight-color: transparent;
   }

@@ -98,8 +98,8 @@ export function AmbientBackground() {
       ctx.clearRect(0, 0, width, height);
 
       const isLight = document.documentElement.classList.contains("light");
-      const dotColor = isLight ? "255, 107, 0" : "255, 138, 31";
-      const lineColor = isLight ? "200, 100, 20" : "255, 120, 30";
+      const dotColor = isLight ? "194, 75, 10" : "255, 112, 37";
+      const lineColor = isLight ? "180, 90, 40" : "255, 112, 37";
 
       // Lightweight connection lines
       for (let i = 0; i < particles.length; i++) {
@@ -181,19 +181,19 @@ export function AmbientBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-20 overflow-hidden select-none"
     >
-      {/* 1. Subtle Radial Ambient Lighting Aura Top-Right (No expensive CSS blur filters) */}
+      {/* 1. Subtle Radial Ambient Lighting Aura Top-Right */}
       <div
-        className="absolute -top-40 -right-40 size-[480px] rounded-full opacity-60 dark:opacity-80"
+        className="absolute -top-40 -right-40 size-[480px] rounded-full opacity-35 dark:opacity-45"
         style={{
-          background: "radial-gradient(circle, oklch(0.672 0.221 42.5 / 0.12) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(255, 112, 37, 0.06) 0%, transparent 70%)",
         }}
       />
 
       {/* 2. Soft Ambient Lighting Aura Bottom-Left */}
       <div
-        className="absolute -bottom-40 -left-40 size-[520px] rounded-full opacity-50 dark:opacity-70"
+        className="absolute -bottom-40 -left-40 size-[520px] rounded-full opacity-30 dark:opacity-40"
         style={{
-          background: "radial-gradient(circle, oklch(0.672 0.221 42.5 / 0.09) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(255, 112, 37, 0.04) 0%, transparent 70%)",
         }}
       />
 

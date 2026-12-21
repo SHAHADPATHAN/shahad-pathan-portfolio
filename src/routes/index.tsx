@@ -1,21 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { InitialLoader } from "@/components/InitialLoader";
-import { Hero } from "@/components/sections/Hero";
+import { InitialLoader } from "@/components/portfolio-fixes/InitialLoader";
+import { GitHubActivity } from "@/components/shahad/GitHubActivity";
+import shahadCss from "@/components/shahad/shahad.css?url";
+import { Hero } from "@/components/shahad/Hero";
 import { CredibilityStrip } from "@/components/sections/CredibilityStrip";
 import { About } from "@/components/sections/About";
 import { Skills } from "@/components/sections/Skills";
 import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { Awards } from "@/components/sections/Awards";
 import { Experience } from "@/components/sections/Experience";
-import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
 import { ResumeSection } from "@/components/sections/ResumeSection";
 import { profile } from "@/data/profile";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [{ rel: "stylesheet", href: shahadCss }],
     meta: [
       { title: profile.seo.title },
       { name: "description", content: profile.seo.description },
@@ -48,7 +50,7 @@ function Home() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Sleek initial boot/loading entrance animation */}
+      {/* SP entrance animation */}
       <InitialLoader />
 
       <a
@@ -65,7 +67,7 @@ function Home() {
           {profile.name} — {profile.role} building AI, data and software solutions
         </h1>
 
-        {/* Hero Section with Interactive Terminal */}
+        {/* Hero with interactive particle art */}
         <Hero />
 
         {/* Verified Credibility Highlights */}
@@ -73,6 +75,7 @@ function Home() {
 
         {/* About Section with GTU ('28) background & Focus Cards */}
         <About />
+        <GitHubActivity />
 
         {/* Categorized Skills */}
         <Skills />
@@ -82,9 +85,6 @@ function Home() {
 
         {/* Professional Experience */}
         <Experience />
-
-        {/* Education & Academics (GTU Class of 2028) */}
-        <Education />
 
         {/* Awards & Certifications with Verification */}
         <Awards />

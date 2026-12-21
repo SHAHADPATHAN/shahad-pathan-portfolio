@@ -86,11 +86,11 @@ export function ProjectArchitecture({ project }: { project: Project }) {
                     <article className="surface-panel glow-orange group relative rounded-2xl p-6 transition-colors hover:border-border-strong">
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex items-center gap-3">
-                          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-2 text-primary-bright">
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-2 text-muted-foreground">
                             <Icon className="size-4" aria-hidden="true" />
                           </span>
                           <div>
-                            <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-primary-bright">
+                            <span className="text-xs font-medium text-meta">
                               {layerLabelMap[node.layer]}
                             </span>
                             <h3 className="font-display text-base font-semibold text-foreground">
@@ -98,13 +98,13 @@ export function ProjectArchitecture({ project }: { project: Project }) {
                             </h3>
                           </div>
                         </div>
-                        <span className="font-mono text-xs text-muted-foreground/60">
+                        <span className="text-xs font-medium text-meta">
                           Step 0{i + 1}
                         </span>
                       </div>
 
                       {node.description ? (
-                        <p className="mt-4 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                        <p className="mt-4 text-xs leading-[1.6] text-muted-foreground sm:text-sm">
                           {node.description}
                         </p>
                       ) : null}
@@ -113,7 +113,7 @@ export function ProjectArchitecture({ project }: { project: Project }) {
                         {node.technologies.map((t) => (
                           <span
                             key={t}
-                            className="rounded-md border border-border bg-surface px-2 py-0.5 font-mono text-[10px] tracking-wide text-foreground/80 uppercase"
+                            className="rounded-md border border-border bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-body"
                           >
                             {t}
                           </span>
@@ -123,8 +123,8 @@ export function ProjectArchitecture({ project }: { project: Project }) {
                   </ScrollReveal>
 
                   {!isLast ? (
-                    <div className="my-2 flex justify-center text-primary-bright/60" aria-hidden="true">
-                      <ArrowDown className="size-5 animate-pulse" />
+                    <div className="my-2 flex justify-center text-muted-foreground" aria-hidden="true">
+                      <ArrowDown className="size-5" />
                     </div>
                   ) : null}
                 </div>
@@ -143,16 +143,16 @@ export function ProjectArchitecture({ project }: { project: Project }) {
                   <ScrollReveal delay={0.06 * i} className="flex h-full flex-col">
                     <article className="surface-panel group relative flex h-full flex-col rounded-2xl p-5 transition-all duration-300 hover:border-border-strong hover:bg-surface-2">
                       <div className="flex items-center justify-between">
-                        <span className="flex size-9 items-center justify-center rounded-xl border border-border bg-surface text-primary-bright transition-transform group-hover:scale-105">
+                        <span className="flex size-9 items-center justify-center rounded-xl border border-border bg-surface-2 text-muted-foreground transition-colors group-hover:text-foreground">
                           <Icon className="size-4" aria-hidden="true" />
                         </span>
-                        <span className="font-mono text-[11px] font-medium text-muted-foreground/60">
+                        <span className="text-xs font-medium text-meta">
                           0{i + 1}
                         </span>
                       </div>
 
                       <div className="mt-4">
-                        <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-primary-bright">
+                        <span className="text-xs font-medium text-meta">
                           {layerLabelMap[node.layer]}
                         </span>
                         <h3 className="mt-1 font-display text-sm font-semibold text-foreground">
@@ -161,7 +161,7 @@ export function ProjectArchitecture({ project }: { project: Project }) {
                       </div>
 
                       {node.description ? (
-                        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                        <p className="mt-3 text-xs leading-[1.6] text-muted-foreground">
                           {node.description}
                         </p>
                       ) : null}
@@ -171,7 +171,7 @@ export function ProjectArchitecture({ project }: { project: Project }) {
                           {node.technologies.map((t) => (
                             <span
                               key={t}
-                              className="rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[10px] text-foreground/80"
+                              className="rounded border border-border bg-surface-2 px-1.5 py-0.5 text-[11px] font-medium text-body"
                             >
                               {t}
                             </span>
@@ -183,10 +183,10 @@ export function ProjectArchitecture({ project }: { project: Project }) {
 
                   {!isLast ? (
                     <div
-                      className="absolute -right-2 top-1/2 -z-10 -translate-y-1/2 translate-x-1/2 text-border-strong"
+                      className="absolute -right-2 top-1/2 -z-10 -translate-y-1/2 translate-x-1/2 text-muted-foreground"
                       aria-hidden="true"
                     >
-                      <ArrowRight className="size-4 text-primary-bright/50" />
+                      <ArrowRight className="size-4" />
                     </div>
                   ) : null}
                 </div>

@@ -31,7 +31,7 @@ export function FeaturedProjects() {
           <div className="flex items-center gap-3">
             <Link
               to="/projects"
-              className="group hidden items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground transition-all hover:border-primary hover:bg-surface-2 hover:text-primary-bright sm:inline-flex"
+              className="group hidden items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:border-border-strong hover:bg-surface-2 hover:text-primary sm:inline-flex"
             >
               All Projects ({projects.length})
               <ArrowRight
@@ -46,7 +46,7 @@ export function FeaturedProjects() {
                 type="button"
                 onClick={() => scroll("left")}
                 aria-label="Scroll projects left"
-                className="flex size-10 items-center justify-center rounded-xl border border-border bg-surface text-foreground transition-all hover:border-primary hover:bg-surface-2 hover:text-primary-bright hover:shadow-glow active:scale-95"
+                className="flex size-10 items-center justify-center rounded-xl border border-border bg-surface text-muted-foreground transition-colors hover:border-border-strong hover:bg-surface-2 hover:text-primary active:scale-95"
               >
                 <ChevronLeft className="size-5" />
               </button>
@@ -54,7 +54,7 @@ export function FeaturedProjects() {
                 type="button"
                 onClick={() => scroll("right")}
                 aria-label="Scroll projects right"
-                className="flex size-10 items-center justify-center rounded-xl border border-border bg-surface text-foreground transition-all hover:border-primary hover:bg-surface-2 hover:text-primary-bright hover:shadow-glow active:scale-95"
+                className="flex size-10 items-center justify-center rounded-xl border border-border bg-surface text-muted-foreground transition-colors hover:border-border-strong hover:bg-surface-2 hover:text-primary active:scale-95"
               >
                 <ChevronRight className="size-5" />
               </button>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUp, Sparkles, Terminal, Heart } from "lucide-react";
+import { ArrowUp, Compass, Terminal, Heart } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { BrandLogo } from "@/components/BrandLogo";
 import { SocialLinks } from "@/components/SocialLinks";
@@ -36,41 +36,22 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-gradient-to-b from-background via-surface/60 to-surface">
-      {/* Animated Glowing Top Border Beam */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent shadow-[0_0_15px_var(--glow)]" />
-
-      {/* Subtle Background Radial Aura */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 -z-10 size-[600px] -translate-x-1/2 rounded-full bg-primary/5 blur-[140px]"
-      />
-
+    <footer className="relative overflow-hidden bg-background">
       <Container className="relative z-10 py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_auto] lg:gap-16">
           {/* Column 1: Brand & Bio */}
           <div>
             <BrandLogo size="lg" showStatus={false} showSubtitle={false} />
 
-            <p className="mt-4 max-w-md text-xs leading-relaxed text-muted-foreground sm:text-sm">
+            <p className="mt-4 max-w-md text-xs font-normal leading-[1.6] text-muted-foreground sm:text-sm">
               Computer Engineering undergraduate (GTU &apos;28) focused on AI modeling, computer vision, data systems, and responsive web architecture.
             </p>
 
-            {/* Live System Status & IST Time HUD */}
+            {/* Live Traffic & IST Time */}
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
-              {/* Availability Status */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-400">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-                </span>
-                <span>Open for Internships</span>
-              </div>
-
               {/* Minimal Clean Live Traffic Pill */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[11px] text-muted-foreground">
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-meta">
                 <span className="relative flex size-1.5">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
                   <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
                 </span>
                 <span>Live Visits: <strong className="font-semibold text-foreground">{views}</strong></span>
@@ -78,8 +59,8 @@ export function Footer() {
 
               {/* Live IST Clock */}
               {time ? (
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[11px] text-muted-foreground">
-                  <Terminal className="size-3 text-primary" />
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[11px] text-meta">
+                  <Terminal className="size-3 text-muted-foreground" />
                   <span>{time}</span>
                 </div>
               ) : null}
@@ -93,8 +74,8 @@ export function Footer() {
 
           {/* Column 2: Fast Navigation */}
           <nav aria-label="Footer" className="lg:justify-self-center">
-            <p className="mb-4 font-mono text-xs tracking-[0.2em] uppercase text-foreground/90 font-semibold flex items-center gap-1.5">
-              <Sparkles className="size-3.5 text-primary" />
+            <p className="mb-4 text-xs font-semibold text-heading-secondary flex items-center gap-1.5">
+              <Compass className="size-3.5 text-muted-foreground" />
               Quick Directory
             </p>
             <ul className="grid grid-cols-2 gap-x-8 gap-y-2.5">
@@ -102,9 +83,9 @@ export function Footer() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="group inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-all duration-200 hover:translate-x-1 hover:text-primary-bright sm:text-sm"
+                    className="group inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-primary sm:text-sm"
                   >
-                    <span className="size-1 rounded-full bg-border transition-colors group-hover:bg-primary" />
+                    <span className="size-1 rounded-full bg-border-strong transition-colors group-hover:bg-primary" />
                     {item.label}
                   </a>
                 </li>
@@ -113,41 +94,32 @@ export function Footer() {
           </nav>
 
           {/* Column 3: Scroll to Top Interactive Capsule */}
-          <div className="flex flex-col items-start lg:items-end justify-between">
+          <div className="flex flex-col items-start lg:items-end justify-start">
             <button
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top of page"
-              className="group inline-flex items-center gap-2.5 rounded-2xl border border-border bg-surface px-4 py-3 text-xs font-mono font-medium text-foreground transition-all duration-300 hover:border-primary hover:bg-surface-2 hover:text-primary-bright hover:shadow-glow active:scale-95"
+              className="group inline-flex items-center gap-2.5 rounded-2xl border border-border bg-surface px-4 py-3 text-xs font-medium text-foreground transition-colors hover:border-border-strong hover:bg-surface-2 hover:text-primary active:scale-95"
             >
               <span>Back to Top</span>
-              <span className="flex size-7 items-center justify-center rounded-xl border border-border bg-background transition-transform duration-300 group-hover:-translate-y-1 group-hover:border-primary/50 group-hover:text-primary-bright">
+              <span className="flex size-7 items-center justify-center rounded-xl border border-border bg-surface-2 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-primary">
                 <ArrowUp className="size-3.5" />
               </span>
             </button>
-
-            <div className="mt-6 lg:mt-0 font-mono text-[11px] text-muted-foreground lg:text-right">
-              <p className="text-foreground/80 font-medium">Gujarat Technological University</p>
-              <p className="mt-0.5 text-muted-foreground/80">Class of 2028 · Computer Engineering</p>
-            </div>
           </div>
         </div>
 
-        {/* Clean, Premium Bottom Credits Bar */}
-        <div className="mt-12 flex flex-col gap-3 border-t border-border/80 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            <span>© 2026 {profile.name}. All rights reserved.</span>
-            <span className="text-border-strong hidden sm:inline">·</span>
-            <span className="inline-flex items-center gap-1 font-medium text-foreground/85">
-              Crafted with{" "}
-              <Heart className="size-3.5 text-red-500 fill-red-500 animate-pulse inline-block" />{" "}
-              in Mehsana, India
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2 text-muted-foreground/80">
-            <span>Built with React, TypeScript &amp; Antigravity Motion</span>
-          </div>
+        {/* Clean Bottom Credits Bar */}
+        <div className="mt-12 flex flex-col gap-3 pt-6 text-xs text-meta sm:flex-row sm:items-center sm:justify-between">
+          <span>© 2026 {profile.name}. All rights reserved.</span>
+          <span className="inline-flex items-center gap-1.5 font-normal text-muted-foreground">
+            Crafted with{" "}
+            <Heart
+              className="size-3.5 text-primary fill-primary animate-pulse inline-block"
+              aria-hidden="true"
+            />{" "}
+            by <span className="font-medium text-foreground">{profile.name}</span>
+          </span>
         </div>
       </Container>
     </footer>

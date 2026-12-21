@@ -1,4 +1,4 @@
-import { Sparkles } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/sections/SectionHeading";
@@ -27,14 +27,14 @@ export function ProjectFeatures({ project }: { project: Project }) {
             <ScrollReveal key={`${feature.slice(0, 20)}-${i}`} delay={0.06 * i} className="h-full">
               <article className="surface-panel group flex h-full flex-col rounded-2xl p-6 transition-all duration-300 hover:border-border-strong hover:bg-surface-2">
                 <div className="flex items-center justify-between gap-4">
-                  <span className="flex size-8 items-center justify-center rounded-lg border border-border bg-surface text-primary-bright transition-transform duration-300 group-hover:scale-110">
-                    <Sparkles className="size-4" aria-hidden="true" />
+                  <span className="flex size-8 items-center justify-center rounded-lg border border-border bg-surface-2 text-muted-foreground">
+                    <CheckCircle2 className="size-4" aria-hidden="true" />
                   </span>
-                  <span className="font-mono text-xs font-semibold text-muted-foreground/60">
+                  <span className="text-xs font-medium text-meta">
                     0{i + 1}
                   </span>
                 </div>
-                <p className="mt-5 text-sm leading-relaxed text-foreground/90">
+                <p className="mt-5 text-sm leading-[1.6] text-body">
                   {feature}
                 </p>
               </article>

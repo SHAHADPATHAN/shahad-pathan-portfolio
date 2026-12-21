@@ -10,8 +10,9 @@ import {
   LayoutTemplate,
   Palette,
   Container as ContainerIcon,
+  Bot,
   Sigma,
-  Sparkles,
+  Zap,
   Table2,
   Terminal,
   Wrench,
@@ -46,7 +47,7 @@ export const allSkillsList: Skill[] = [
   { name: "Pandas", icon: Table2, category: "AI & Data", level: "Production", description: "Data cleaning, ETL pipelines & statistical EDA" },
   { name: "NumPy", icon: Sigma, category: "AI & Data", level: "Production", description: "Vectorized mathematical computing & numerical tensors" },
   { name: "Scikit-Learn", icon: Brain, category: "AI & Data", level: "Production", description: "Model selection, training pipelines & validation" },
-  { name: "Generative AI", icon: Sparkles, category: "AI & Data", level: "Advanced", description: "LLMs, prompt engineering & multimodal AI workflows" },
+  { name: "Generative AI", icon: Bot, category: "AI & Data", level: "Advanced", description: "LLMs, prompt engineering & multimodal AI workflows" },
 
   // Languages (AI, Data Science & Full-Stack Development)
   { name: "Python", icon: Terminal, category: "Languages", level: "Production", description: "Core AI/Data science, FastAPI & automation stack" },
@@ -59,7 +60,7 @@ export const allSkillsList: Skill[] = [
   // Frontend & UI Engineering
   { name: "React.js", icon: Layers, category: "Frontend", level: "Production", description: "Component architectures, custom hooks & state flows" },
   { name: "Next.js", icon: Boxes, category: "Frontend", level: "Production", description: "SSR, server components & modern web builds" },
-  { name: "Vite", icon: Sparkles, category: "Frontend", level: "Production", description: "Lightning-fast frontend builds & module bundling" },
+  { name: "Vite", icon: Zap, category: "Frontend", level: "Production", description: "Lightning-fast frontend builds & module bundling" },
   { name: "Tailwind CSS", icon: Palette, category: "Frontend", level: "Production", description: "Modern design systems & responsive utility styling" },
   { name: "HTML5 / CSS3", icon: LayoutTemplate, category: "Frontend", level: "Production", description: "Semantic, accessible layouts & micro-interactions" },
 
