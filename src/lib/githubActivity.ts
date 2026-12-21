@@ -15,7 +15,7 @@ export interface LiveGitHubActivityData {
   days: LiveContributionDay[];
 }
 
-const CACHE_TTL_MS = 15 * 60 * 1000;
+const CACHE_TTL_MS = 2 * 60 * 1000;
 let cachedResult: { data: LiveGitHubActivityData; expiresAt: number } | null = null;
 
 function getGitHubUsername(): string {
@@ -159,6 +159,72 @@ async function fetchViaGraphQL(
   };
 }
 
+async function fetchViaGitHubHtml(username: string): Promise<LiveGitHubActivityData | null> {
+  const response = await fetch(
+    `https://github.com/users/${encodeURIComponent(username)}/contributions`,
+    {
+      headers: {
+        Accept: "text/html",
+        "User-Agent": "shahad-pathan-portfolio",
+      },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    },
+  );
+
+  if (!response.ok) return null;
+  const html = await response.text();
+
+  // Map tooltip id ("contribution-day-component-R-C") -> contribution count
+  const countById = new Map<string, number>();
+  const tooltipRegex = /<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]+)<\/tool-tip>/g;
+  let tooltipMatch: RegExpExecArray | null;
+  while ((tooltipMatch = tooltipRegex.exec(html)) !== null) {
+    const id = tooltipMatch[1];
+    const text = tooltipMatch[2]?.trim() ?? "";
+    if (!id) continue;
+    const countMatch = /^(\d[\d,]*)\s+contribution/i.exec(text);
+    countById.set(id, countMatch?.[1] ? Number(countMatch[1].replace(/,/g, "")) : 0);
+  }
+
+  // Extract each day cell with date, id, and level
+  const rawDays: LiveContributionDay[] = [];
+  const tdRegex = /<td\b[^>]*class="[^"]*ContributionCalendar-day[^"]*"[^>]*>/g;
+  let tdMatch: RegExpExecArray | null;
+  while ((tdMatch = tdRegex.exec(html)) !== null) {
+    const tag = tdMatch[0];
+    const date = /data-date="(\d{4}-\d{2}-\d{2})"/.exec(tag)?.[1];
+    const id = /\bid="([^"]+)"/.exec(tag)?.[1];
+    const levelAttr = /data-level="([0-4])"/.exec(tag)?.[1];
+    if (!date) continue;
+
+    const count = (id ? countById.get(id) : undefined) ?? 0;
+    const level = levelAttr ? (Number(levelAttr) as 0 | 1 | 2 | 3 | 4) : count > 0 ? 1 : 0;
+    rawDays.push({ date, count, level });
+  }
+
+  if (rawDays.length < 300) return null;
+
+  // GitHub renders HTML table rows by weekday; sort chronologically into column order.
+  rawDays.sort((a, b) => a.date.localeCompare(b.date));
+
+  const firstDay = rawDays[0];
+  const lastDay = rawDays[rawDays.length - 1];
+  if (!firstDay || !lastDay) return null;
+
+  const headingMatch = /([\d,]+)\s+contributions?\s+in the last year/i.exec(html);
+  const headingTotal = headingMatch?.[1] ? Number(headingMatch[1].replace(/,/g, "")) : NaN;
+  const computedTotal = rawDays.reduce((sum, d) => sum + d.count, 0);
+
+  return {
+    source: "public",
+    total: Number.isFinite(headingTotal) ? headingTotal : computedTotal,
+    startDate: firstDay.date,
+    endDate: lastDay.date,
+    days: alignToSundayWeeks(rawDays),
+  };
+}
+
 async function fetchViaPublicApi(username: string): Promise<LiveGitHubActivityData | null> {
   const response = await fetch(
     `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`,
@@ -217,6 +283,9 @@ export const getGitHubActivity = createServerFn({ method: "GET" }).handler(
     try {
       if (token) {
         data = await fetchViaGraphQL(username, token);
+      }
+      if (!data) {
+        data = await fetchViaGitHubHtml(username);
       }
       if (!data) {
         data = await fetchViaPublicApi(username);
