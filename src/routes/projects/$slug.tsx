@@ -30,17 +30,25 @@ export const Route = createFileRoute("/projects/$slug")({
       ? `${project.title} — Case Study | ${profile.name}`
       : `Project Not Found | ${profile.name}`;
     const description = project?.shortDescription ?? profile.seo.description;
+    const canonical = `${profile.website}/projects/${params.slug}`;
+    const ogImage = project?.image
+      ? `${profile.website}${project.image}`
+      : `${profile.website}/screenshots/hero-preview.png`;
 
     return {
+      links: project ? [{ rel: "canonical", href: canonical }] : [],
       meta: [
         { title },
         { name: "description", content: description },
+        ...(!project ? [{ name: "robots", content: "noindex, follow" }] : []),
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
+        { property: "og:url", content: canonical },
+        { property: "og:image", content: ogImage },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
+        { name: "twitter:image", content: ogImage },
       ],
     };
   },
@@ -78,17 +86,31 @@ function ProjectNotFound() {
 function ProjectDetailPage() {
   const { project } = Route.useLoaderData();
 
+  const pageUrl = `${profile.website}/projects/${project.slug}`;
   const softwareSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: project.title,
+    url: pageUrl,
+    ...(project.image ? { image: `${profile.website}${project.image}` } : {}),
     applicationCategory: project.category,
     description: project.shortDescription,
     author: {
       "@type": "Person",
       name: profile.name,
+      url: `${profile.website}/`,
     },
     keywords: project.technologies.join(", "),
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${profile.website}/` },
+      { "@type": "ListItem", position: 2, name: "Projects", item: `${profile.website}/projects` },
+      { "@type": "ListItem", position: 3, name: project.title, item: pageUrl },
+    ],
   };
 
   return (
@@ -138,7 +160,7 @@ function ProjectDetailPage() {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([softwareSchema, breadcrumbSchema]) }}
       />
     </div>
   );

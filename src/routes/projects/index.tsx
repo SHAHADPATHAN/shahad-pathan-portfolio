@@ -12,18 +12,22 @@ import { profile } from "@/data/profile";
 
 export const Route = createFileRoute("/projects/")({
   head: () => {
-    const title = `Projects | ${profile.name}`;
+    const title = `Projects — AI, Data Science & Software | ${profile.name}`;
     const description =
-      "AI, Data Science and web development projects built by Shahad Pathan — problem, stack and implementation.";
+      "Explore AI, Data Science, Machine Learning, and web development projects built by Shahad Pathan — architecture, problem, stack, and live demos.";
+    const canonical = `${profile.website}/projects`;
 
     return {
+      links: [{ rel: "canonical", href: canonical }],
       meta: [
         { title },
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary_large_image" },
+        { property: "og:url", content: canonical },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
       ],
     };
   },

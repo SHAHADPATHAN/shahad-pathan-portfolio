@@ -16,17 +16,28 @@ import { ResumeSection } from "@/components/sections/ResumeSection";
 import { profile } from "@/data/profile";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    links: [{ rel: "stylesheet", href: shahadCss }],
-    meta: [
-      { title: profile.seo.title },
-      { name: "description", content: profile.seo.description },
-      { property: "og:title", content: profile.seo.title },
-      { property: "og:description", content: profile.seo.description },
-      { property: "og:type", content: "profile" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => {
+    const canonical = `${profile.website}/`;
+    const title = profile.seo.title;
+    const description = profile.seo.description;
+
+    return {
+      links: [
+        { rel: "stylesheet", href: shahadCss },
+        { rel: "canonical", href: canonical },
+      ],
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "profile" },
+        { property: "og:url", content: canonical },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+      ],
+    };
+  },
   component: Home,
 });
 
@@ -34,18 +45,46 @@ function Home() {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${profile.website}/#person`,
     name: profile.name,
-    jobTitle: profile.role,
+    jobTitle: `${profile.role} · AI & Data Science`,
     description: profile.seo.description,
-    url: profile.website,
-    email: profile.email,
+    url: `${profile.website}/`,
+    image: `${profile.website}/screenshots/hero-preview.png`,
+    email: `mailto:${profile.email}`,
     telephone: profile.phone,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Mahesana",
+      addressRegion: "Gujarat",
+      addressCountry: "IN",
+    },
     sameAs: [profile.github, profile.linkedin],
     alumniOf: {
       "@type": "EducationalOrganization",
       name: profile.institution,
     },
-    knowsAbout: ["Artificial Intelligence", "Data Science", "Machine Learning", "Python", "React", "TypeScript"],
+    knowsAbout: [
+      "Artificial Intelligence",
+      "Data Science",
+      "Machine Learning",
+      "Computer Vision",
+      "Python",
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "SQL",
+    ],
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${profile.website}/#website`,
+    name: profile.name,
+    url: `${profile.website}/`,
+    description: profile.seo.description,
+    author: { "@id": `${profile.website}/#person` },
   };
 
   return (
@@ -100,7 +139,7 @@ function Home() {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([personSchema, websiteSchema]) }}
       />
     </div>
   );

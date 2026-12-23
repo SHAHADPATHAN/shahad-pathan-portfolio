@@ -13,6 +13,9 @@ import { Analytics } from "@vercel/analytics/react";
 import appCss from "../styles.css?url";
 import { AmbientBackground } from "../components/motion/AmbientBackground";
 import { PortfolioChatbot } from "../components/chat/PortfolioChatbot";
+import { profile } from "../data/profile";
+
+const DEFAULT_OG_IMAGE = `${profile.website}/screenshots/hero-preview.png`;
 
 function NotFoundComponent() {
   return (
@@ -76,16 +79,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Shahad Pathan" },
+      { name: "author", content: profile.name },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       {
-        name: "description",
+        name: "keywords",
         content:
-          "Shahad Pathan is a Computer Engineering student building AI, Data Science and modern software solutions.",
+          "Shahad Pathan, Computer Engineering Student, Data Science, Machine Learning, Artificial Intelligence, Portfolio, GTU, Python, React, TypeScript, Full-Stack Developer, AI Engineer",
       },
-      { name: "author", content: "Shahad Pathan" },
-      { property: "og:title", content: "Shahad Pathan" },
-      { property: "og:type", content: "website" },
+      { name: "theme-color", content: "#0A0A0A" },
+      { property: "og:site_name", content: profile.name },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
+      { property: "og:image:alt", content: `${profile.name} — ${profile.role} Portfolio` },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
     ],
     links: [
       {
@@ -115,6 +122,10 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        <meta
+          name="google-site-verification"
+          content="Xo9BKemz0OWev8YwmWMCIqaARdzlCaBrTAod8TTke2c"
+        />
         <HeadContent />
         {/* Instant theme hydration script */}
         <script
