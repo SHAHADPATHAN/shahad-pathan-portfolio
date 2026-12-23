@@ -7,6 +7,7 @@ import {
   Plus,
   X,
 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 // Choose native PDF iframe only inside the fullscreen modal on wide fine-pointer screens.
 const wideScreen = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
@@ -41,6 +42,7 @@ export function ResumeViewer({
   const pane = useRef<HTMLDivElement>(null);
 
   function expand() {
+    trackEvent("resume_view", { source: "resume_modal" });
     if (!modal.current?.showModal) {
       window.open(pdf, "_blank", "noopener,noreferrer");
       return;
@@ -55,13 +57,24 @@ export function ResumeViewer({
   }
 
   const openPdf = (
-    <a href={pdf} target="_blank" rel="noopener noreferrer" className={outline}>
+    <a
+      href={pdf}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => trackEvent("resume_view", { source: "resume_viewer_pdf" })}
+      className={outline}
+    >
       <ExternalLink className="size-3.5" aria-hidden="true" />
       Open PDF
     </a>
   );
   const download = (
-    <a href={pdf} download="shahad-pathan-resume.pdf" className={primary}>
+    <a
+      href={pdf}
+      download="shahad-pathan-resume.pdf"
+      onClick={() => trackEvent("resume_download", { source: "resume_viewer" })}
+      className={primary}
+    >
       <Download className="size-3.5" aria-hidden="true" />
       Download
     </a>

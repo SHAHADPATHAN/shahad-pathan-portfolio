@@ -50,7 +50,7 @@ function Home() {
     jobTitle: `${profile.role} · AI & Data Science`,
     description: profile.seo.description,
     url: `${profile.website}/`,
-    image: `${profile.website}/screenshots/hero-preview.png`,
+    image: `${profile.website}/shahad-profile.png`,
     email: `mailto:${profile.email}`,
     telephone: profile.phone,
     address: {
@@ -75,6 +75,16 @@ function Home() {
       "FastAPI",
       "SQL",
     ],
+  };
+
+  const profilePageSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${profile.website}/#profilepage`,
+    url: `${profile.website}/`,
+    name: profile.seo.title,
+    description: profile.seo.description,
+    mainEntity: { "@id": `${profile.website}/#person` },
   };
 
   const websiteSchema = {
@@ -139,7 +149,9 @@ function Home() {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([personSchema, websiteSchema]) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([profilePageSchema, personSchema, websiteSchema]),
+        }}
       />
     </div>
   );

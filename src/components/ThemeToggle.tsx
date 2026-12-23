@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 export function ThemeToggle({ className }: { className?: string }) {
@@ -30,6 +31,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     setTheme(nextTheme);
     localStorage.setItem("theme", nextTheme);
     applyTheme(nextTheme);
+    trackEvent("theme_change", { theme: nextTheme });
   };
 
   if (!mounted) {

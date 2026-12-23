@@ -2,6 +2,7 @@ import { ArrowRight, FileText, Github, Linkedin } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { profile } from "@/data/profile";
+import { trackEvent } from "@/lib/analytics";
 
 export function About() {
   return (
@@ -83,6 +84,7 @@ export function About() {
                 href={profile.resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent("resume_view", { source: "about" })}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-4 py-2 text-foreground transition-colors hover:border-border-strong hover:text-primary"
               >
                 <FileText className="size-4 text-muted-foreground" aria-hidden="true" />
@@ -94,6 +96,7 @@ export function About() {
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("github_click", { location: "about" })}
                   aria-label="GitHub"
                   title="GitHub"
                   className="transition-colors hover:text-primary"
@@ -104,6 +107,7 @@ export function About() {
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("linkedin_click", { location: "about" })}
                   aria-label="LinkedIn"
                   title="LinkedIn"
                   className="transition-colors hover:text-primary"

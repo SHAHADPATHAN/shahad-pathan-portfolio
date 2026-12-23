@@ -6,6 +6,7 @@ import { SocialLinks } from "@/components/SocialLinks";
 import { profile } from "@/data/profile";
 import { navItems } from "@/data/navigation";
 import { useVisitorCount } from "@/hooks/useVisitorCount";
+import { openPrivacyNotice } from "@/lib/analytics";
 
 export function Footer() {
   const [time, setTime] = useState<string>("");
@@ -111,7 +112,16 @@ export function Footer() {
 
         {/* Clean Bottom Credits Bar */}
         <div className="mt-12 flex flex-col gap-3 pt-6 text-xs text-meta sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 {profile.name}. All rights reserved.</span>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>© 2026 {profile.name}. All rights reserved.</span>
+            <button
+              type="button"
+              onClick={openPrivacyNotice}
+              className="text-meta transition-colors hover:text-primary"
+            >
+              Privacy
+            </button>
+          </div>
           <span className="inline-flex items-center gap-1.5 font-normal text-muted-foreground">
             Crafted with{" "}
             <Heart

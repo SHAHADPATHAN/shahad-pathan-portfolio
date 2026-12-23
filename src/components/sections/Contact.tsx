@@ -18,6 +18,7 @@ import {
 import { Container } from "@/components/ui/container";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { profile } from "@/data/profile";
+import { trackEvent } from "@/lib/analytics";
 
 export function Contact() {
   const [name, setName] = useState("");
@@ -63,6 +64,7 @@ export function Contact() {
       const data = await response.json();
 
       if (response.ok || data.success === "true" || data.success === true) {
+        trackEvent("contact_submit", { method: "form" });
         setSubmitted(true);
         setName("");
         setEmail("");
@@ -222,6 +224,7 @@ export function Contact() {
               {/* Email */}
               <a
                 href={`mailto:${profile.email}`}
+                onClick={() => trackEvent("email_click", { location: "contact_card" })}
                 className="group flex flex-col justify-between rounded-xl border border-border bg-surface/90 p-3.5 transition-colors duration-200 hover:border-border-strong hover:bg-surface-2"
               >
                 <div className="flex items-start justify-between gap-2">
@@ -244,6 +247,7 @@ export function Contact() {
                 href={profile.linkedin}
                 target="_blank"
                 rel="noreferrer noopener"
+                onClick={() => trackEvent("linkedin_click", { location: "contact_card" })}
                 className="group flex flex-col justify-between rounded-xl border border-border bg-surface/90 p-3.5 transition-colors duration-200 hover:border-border-strong hover:bg-surface-2"
               >
                 <div className="flex items-start justify-between gap-2">
@@ -266,6 +270,7 @@ export function Contact() {
                 href={profile.github}
                 target="_blank"
                 rel="noreferrer noopener"
+                onClick={() => trackEvent("github_click", { location: "contact_card" })}
                 className="group flex flex-col justify-between rounded-xl border border-border bg-surface/90 p-3.5 transition-colors duration-200 hover:border-border-strong hover:bg-surface-2"
               >
                 <div className="flex items-start justify-between gap-2">
@@ -368,7 +373,10 @@ export function Contact() {
                 href={profile.whatsapp}
                 target="_blank"
                 rel="noreferrer noopener"
-                onClick={() => setIsPhoneModalOpen(false)}
+                onClick={() => {
+                  trackEvent("social_click", { platform: "whatsapp", location: "contact_modal" });
+                  setIsPhoneModalOpen(false);
+                }}
                 className="group flex items-center justify-between rounded-2xl border border-border bg-background/40 p-4 transition-colors hover:border-primary hover:bg-surface-2"
               >
                 <div className="flex items-center gap-3.5">
@@ -395,7 +403,10 @@ export function Contact() {
               {/* Option 2: Direct Phone Call */}
               <a
                 href={`tel:${profile.phone}`}
-                onClick={() => setIsPhoneModalOpen(false)}
+                onClick={() => {
+                  trackEvent("social_click", { platform: "phone", location: "contact_modal" });
+                  setIsPhoneModalOpen(false);
+                }}
                 className="group flex items-center justify-between rounded-2xl border border-border bg-background/40 p-4 transition-colors hover:border-primary hover:bg-surface-2"
               >
                 <div className="flex items-center gap-3.5">

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { FileText, Github, Linkedin, Mail, Terminal, X } from "lucide-react";
 import { profile } from "@/data/profile";
 import { navItems } from "@/data/navigation";
+import { trackEvent } from "@/lib/analytics";
 import { ParticleArt } from "./ParticleArt";
 
 const choices = [
@@ -171,6 +172,9 @@ export function Hero() {
             <a
               href={profile.resumeAvailable ? profile.resumePath : "#resume"}
               download={profile.resumeAvailable ? "" : undefined}
+              onClick={() => {
+                if (profile.resumeAvailable) trackEvent("resume_download", { source: "hero" });
+              }}
             >
               <FileText aria-hidden="true" />
               Download resume
@@ -181,6 +185,7 @@ export function Hero() {
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("github_click", { location: "hero" })}
               title="GitHub"
               aria-label="GitHub"
             >
@@ -190,6 +195,7 @@ export function Hero() {
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("linkedin_click", { location: "hero" })}
               title="LinkedIn"
               aria-label="LinkedIn"
             >
@@ -197,6 +203,7 @@ export function Hero() {
             </a>
             <a
               href={"mailto:" + profile.email}
+              onClick={() => trackEvent("email_click", { location: "hero" })}
               title="Email Shahad"
               aria-label="Email Shahad"
             >

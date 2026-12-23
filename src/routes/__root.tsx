@@ -13,6 +13,7 @@ import { Analytics } from "@vercel/analytics/react";
 import appCss from "../styles.css?url";
 import { AmbientBackground } from "../components/motion/AmbientBackground";
 import { PortfolioChatbot } from "../components/chat/PortfolioChatbot";
+import { AnalyticsConsent } from "../components/AnalyticsConsent";
 import { profile } from "../data/profile";
 
 const DEFAULT_OG_IMAGE = `${profile.website}/screenshots/hero-preview.png`;
@@ -155,6 +156,8 @@ function RootComponent() {
       <PortfolioChatbot />
       {/* Vercel Web Analytics */}
       <Analytics />
+      {/* Privacy-first GA4 Consent & Event Tracking */}
+      <AnalyticsConsent />
     </QueryClientProvider>
   );
 }

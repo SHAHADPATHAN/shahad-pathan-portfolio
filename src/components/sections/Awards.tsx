@@ -36,6 +36,7 @@ import {
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const categoryIconMap: Record<AwardItem["category"], typeof Trophy> = {
@@ -599,6 +600,11 @@ export function Awards() {
     setSelectedDocIndex(docIndex);
     setZoomLevel(1);
     setModalTab("image");
+    trackEvent("certificate_view", {
+      certificate_title: item.title,
+      organization: item.organization,
+      domain: item.domain,
+    });
   };
 
   // Navigate next/prev in viewer modal

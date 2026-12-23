@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Github, Code2, Terminal, Globe } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { isProjectPlaceholder } from "@/data/projects";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 function ProjectImage({ project }: { project: Project }) {
@@ -102,6 +103,13 @@ function ProjectLinks({ project }: { project: Project }) {
           href={project.liveUrl}
           target="_blank"
           rel="noreferrer noopener"
+          onClick={() =>
+            trackEvent("project_demo_click", {
+              project_name: project.title,
+              project_slug: project.slug,
+              location: "project_card",
+            })
+          }
           className="group/live inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary-bright"
         >
           Live Demo
@@ -117,6 +125,13 @@ function ProjectLinks({ project }: { project: Project }) {
           href={project.githubUrl}
           target="_blank"
           rel="noreferrer noopener"
+          onClick={() =>
+            trackEvent("project_source_click", {
+              project_name: project.title,
+              project_slug: project.slug,
+              location: "project_card",
+            })
+          }
           className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
         >
           <Github className="size-3.5" aria-hidden="true" />

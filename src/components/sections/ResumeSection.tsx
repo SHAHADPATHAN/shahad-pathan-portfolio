@@ -11,6 +11,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { profile } from "@/data/profile";
+import { trackEvent } from "@/lib/analytics";
 
 export function ResumeSection() {
   const [copied, setCopied] = useState(false);
@@ -49,6 +50,7 @@ export function ResumeSection() {
               <a
                 href={profile.resumePath}
                 download="shahad-pathan-resume.pdf"
+                onClick={() => trackEvent("resume_download", { source: "resume_section" })}
                 className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <Download className="size-4" aria-hidden="true" />
@@ -59,6 +61,7 @@ export function ResumeSection() {
                 href={profile.resumePath}
                 target="_blank"
                 rel="noreferrer noopener"
+                onClick={() => trackEvent("resume_view", { source: "resume_section_tab" })}
                 className="inline-flex items-center gap-2 rounded-xl border border-border-strong bg-surface px-3.5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
               >
                 <ExternalLink className="size-4" aria-hidden="true" />

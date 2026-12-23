@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ProjectHero } from "@/components/projects/ProjectHero";
@@ -85,6 +87,14 @@ function ProjectNotFound() {
 
 function ProjectDetailPage() {
   const { project } = Route.useLoaderData();
+
+  useEffect(() => {
+    trackEvent("project_view", {
+      project_name: project.title,
+      project_slug: project.slug,
+      project_category: project.category,
+    });
+  }, [project.slug, project.title, project.category]);
 
   const pageUrl = `${profile.website}/projects/${project.slug}`;
   const softwareSchema = {

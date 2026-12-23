@@ -4,6 +4,7 @@ import type { Project } from "@/data/projects";
 import { isProjectPlaceholder } from "@/data/projects";
 import { Container } from "@/components/ui/container";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 export function ProjectHero({ project }: { project: Project }) {
@@ -128,6 +129,13 @@ export function ProjectHero({ project }: { project: Project }) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer noopener"
+                  onClick={() =>
+                    trackEvent("project_demo_click", {
+                      project_name: project.title,
+                      project_slug: project.slug,
+                      location: "project_hero",
+                    })
+                  }
                   className="group inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary-bright hover:shadow-glow"
                 >
                   Live Demo
@@ -143,6 +151,13 @@ export function ProjectHero({ project }: { project: Project }) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noreferrer noopener"
+                  onClick={() =>
+                    trackEvent("project_source_click", {
+                      project_name: project.title,
+                      project_slug: project.slug,
+                      location: "project_hero",
+                    })
+                  }
                   className="inline-flex items-center gap-2 rounded-lg border border-border-strong bg-surface px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
                 >
                   <Github className="size-4" aria-hidden="true" />

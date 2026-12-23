@@ -1,5 +1,18 @@
 import { socialLinks, resolveHref } from "@/data/social";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
+
+function trackSocialClick(id: string) {
+  if (id === "github") {
+    trackEvent("github_click", { location: "footer" });
+  } else if (id === "linkedin") {
+    trackEvent("linkedin_click", { location: "footer" });
+  } else if (id === "email") {
+    trackEvent("email_click", { location: "footer" });
+  } else {
+    trackEvent("social_click", { platform: id, location: "footer" });
+  }
+}
 
 export function SocialLinks({ className }: { className?: string }) {
   return (
@@ -15,6 +28,7 @@ export function SocialLinks({ className }: { className?: string }) {
                 href={href}
                 target={isExternalWeb ? "_blank" : undefined}
                 rel={isExternalWeb ? "noreferrer noopener" : undefined}
+                onClick={() => trackSocialClick(link.id)}
                 aria-label={link.label}
                 title={link.label}
                 className="flex size-10 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground transition-colors hover:border-border-strong hover:bg-surface-2 hover:text-primary"

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Github } from "lucide-react";
 import { profile } from "@/data/profile";
 import { getGitHubActivity, type LiveGitHubActivityData } from "@/lib/githubActivity";
+import { trackEvent } from "@/lib/analytics";
 import { days as fallbackDays, summary as fallbackSummary, caption as fallbackCaption } from "./activity";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
@@ -103,7 +104,12 @@ export function GitHubActivity() {
             </span>
           </h2>
           <p>{summaryText}</p>
-          <a href={profile.github} target="_blank" rel="noopener noreferrer">
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent("github_click", { location: "github_activity" })}
+          >
             Visit GitHub profile
           </a>
         </div>
