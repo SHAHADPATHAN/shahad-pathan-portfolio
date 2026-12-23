@@ -1,542 +1,418 @@
 <div align="center">
 
-# ⚡ SHAHAD PATHAN — OFFICIAL PORTFOLIO
+<img src="./public/shahad-profile.png" alt="Shahad Pathan" width="112" />
 
-<p align="center">
-  <strong>Next-Generation Developer Portfolio, Production Systems Showcase & AI Intelligence Engine</strong>
-</p>
+# Shahad Pathan.
 
-<p align="center">
-  <a href="https://shahadpathan.vercel.app">
-    <img src="https://img.shields.io/badge/LIVE_DEMO-shahadpathan.vercel.app-FF6B00?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
-  </a>
-  <a href="https://github.com/SHAHADPATHAN/shahad-pathan-portfolio">
-    <img src="https://img.shields.io/badge/GITHUB_REPO-SHAHADPATHAN-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repo" />
-  </a>
-  <a href="tel:+919913031752">
-    <img src="https://img.shields.io/badge/CALL_DIRECT-%2B91_99130_31752-22C55E?style=for-the-badge&logo=phone&logoColor=white" alt="Call Direct" />
-  </a>
-  <a href="https://wa.me/919913031752">
-    <img src="https://img.shields.io/badge/WHATSAPP-CHAT_NOW-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp" />
-  </a>
-  <a href="https://www.linkedin.com/in/shahad-pathan/">
-    <img src="https://img.shields.io/badge/CONNECT-LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="mailto:sahadpathan2697@gmail.com">
-    <img src="https://img.shields.io/badge/EMAIL-DIRECT-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-</p>
+**AI & Data Science Engineer · Computer Engineering @ GTU ('28) · Full-Stack Systems Builder**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/React-19.2-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" />
-  <img src="https://img.shields.io/badge/TanStack_Start-v1.135-FF4154?style=flat-square&logo=tanstack&logoColor=white" alt="TanStack Start" />
-  <img src="https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-v4.2-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
-  <img src="https://img.shields.io/badge/Motion-Framer-FF0055?style=flat-square&logo=framer&logoColor=white" alt="Motion" />
-  <img src="https://img.shields.io/badge/Vite-8.2-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/Nitro_SSR-Serverless-F58220?style=flat-square&logo=nitro&logoColor=white" alt="Nitro" />
-  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/FastAPI-Production-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/License-MIT-22C55E?style=flat-square" alt="MIT License" />
-</p>
+*Official repository for a high-contrast, edge-rendered developer portfolio engineered with TanStack Start, React 19, TypeScript, Tailwind CSS v4, and Nitro SSR.*
 
 <br />
 
-<p align="center">
-  <a href="https://shahadpathan.vercel.app">
-    <img src="./public/screenshots/hero-preview.png" alt="Shahad Pathan Developer Portfolio Hero Preview" width="95%" style="border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.6);" />
-  </a>
-</p>
-
-</div>
-
----
-
-## 🧭 Executive Overview
-
-Welcome to the official repository for **Shahad Pathan's Developer Portfolio and Technical Showcase**. Engineered with modern full-stack web standards—powered by **TanStack Start**, **React 19**, **TypeScript 5.8**, and **Tailwind CSS v4** on **Nitro SSR**—this platform serves as both a high-fidelity personal brand hub and an architectural blueprint of resilient, production-grade software.
-
-Shahad Pathan is a **Computer Engineering undergraduate at Gujarat Technological University (GTU, Class of 2028)**, operating at the intersection of **Applied Artificial Intelligence**, **Data Science & Analytics**, and **High-Performance Full-Stack Software Engineering**.
-
-### Core Value Disciplines:
-- 🧠 **Artificial Intelligence & Machine Learning**: Autonomous multi-agent orchestration (LangGraph), fine-tuned code reasoning models (QLoRA / Unsloth), Computer Vision (OpenCV, U2Net), and predictive dual-engine models (XGBoost + TreeSHAP).
-- 📊 **Data Science & Analytical Pipelines**: Large-scale statistical data ingestion, feature engineering, missing value imputation, SMOTE balancing, and ephemeral high-throughput PDF parsers.
-- 🌐 **Full-Stack & Systems Architecture**: React 19 concurrent architectures, server-rendered edge streaming with Nitro, zero-dependency client calculations, and asynchronous REST/WebSocket APIs with FastAPI.
-
----
-
-## 📊 Portfolio Telemetry & Metrics
-
-```
-╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-║                                            PORTFOLIO TELEMETRY MATRIX                                             ║
-╠═════════════════════════╦═════════════════════════╦═════════════════════════╦═════════════════════════════════════╣
-║ 🏆 11+ Verified Global  ║ 🚀 7 Featured Systems & ║ 💼 4 Industry & Space   ║ 🎓 Gujarat Technological University ║
-║    Credentials & Awards ║    Production Builds    ║    Internships          ║    B.E. Computer Engineering ('28)  ║
-╠═════════════════════════╬═════════════════════════╬═════════════════════════╬═════════════════════════════════════╣
-║ ⚡ 100/100 Core Web     ║ 🔒 100% Strict Type-    ║ 🤖 Client-Side Semantic ║ 🎨 OKLCH Dark/Light Design System   ║
-║    Vitals Performance   ║    Safe TanStack Router ║    AI Inference Engine  ║    Hardware-Accelerated 60+ FPS UI  ║
-╚═════════════════════════╩═════════════════════════╩═════════════════════════╩═════════════════════════════════════╝
-```
-
----
-
-## 🚀 Featured Engineering Systems & Production Case Studies
-
-<div align="center">
-  <img src="./public/screenshots/projects-preview.png" alt="Featured Projects Showcase" width="95%" style="border-radius: 12px; box-shadow: 0 15px 35px rgba(0,0,0,0.5);" />
-</div>
+[![Live Portfolio](https://img.shields.io/badge/LIVE_PORTFOLIO-shahadpathan.vercel.app-FF7025?style=for-the-badge&logo=vercel&logoColor=white)](https://shahadpathan.vercel.app)
+[![GitHub Profile](https://img.shields.io/badge/GITHUB-SHAHADPATHAN-141414?style=for-the-badge&logo=github&logoColor=F5F5F5)](https://github.com/SHAHADPATHAN)
+[![LinkedIn](https://img.shields.io/badge/LINKEDIN-shahad--pathan-141414?style=for-the-badge&logo=linkedin&logoColor=F5F5F5)](https://www.linkedin.com/in/shahad-pathan/)
+[![Resume](https://img.shields.io/badge/RESUME-PDF_VIEWER-FF7025?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://shahadpathan.vercel.app/#resume)
+[![Email](https://img.shields.io/badge/EMAIL-DIRECT-141414?style=for-the-badge&logo=gmail&logoColor=F5F5F5)](mailto:sahadpathan2697@gmail.com)
+[![WhatsApp](https://img.shields.io/badge/WHATSAPP-%2B91_99130_31752-141414?style=for-the-badge&logo=whatsapp&logoColor=34D399)](https://wa.me/919913031752)
 
 <br />
 
-| Project | Category | Key Stack | Status | Repositories & Demos |
-|:---|:---|:---|:---|:---|
-| **AegisAI** | Autonomous AI Security | Python, FastAPI, LangGraph, QLoRA, Playwright, Tree-Sitter | 🟡 Active R&D (GTU Capstone) | [GitHub Repository](https://github.com/vedant1506/AegisAi) |
-| **PRISM** | National Infra AI | Next.js 16, React 19, FastAPI, XGBoost, TreeSHAP, Leaflet GIS | 🟢 SIH 2026 / MoSPI | [GitHub Repository](https://github.com/vedant1506/SIH-26) |
-| **Wriper AI** | Computer Vision SaaS | React 19, TypeScript, U2Net ML, Tailwind CSS, Canvas API | 🟢 Live in Production | [Live Application](https://wriper.vercel.app) • [GitHub](https://github.com/SHAHADPATHAN/wriper-ai-background-remover) |
-| **VidSnap AI** | Video Intelligence | Python, FastAPI, OpenCV, Render PaaS, HTML5/JS | 🟢 Live in Production | [Live Application](https://vidsnapai-k36i.onrender.com) • [GitHub](https://github.com/SHAHADPATHAN/VidsnapAi) |
-| **VimaBazzar** | Financial Web Portal | HTML5, CSS3, JavaScript, Vercel Edge | 🟢 Live in Production | [Live Application](https://vimabazzar.vercel.app/) • [GitHub](https://github.com/SHAHADPATHAN/vimabazzar) |
-| **PDS-Practical** | Data Science & ML | Python, Pandas, NumPy, Scikit-Learn, Matplotlib | 🟢 Open Source | [GitHub Repository](https://github.com/SHAHADPATHAN/PDS-PRACTICAL) |
-| **Env Security** | Defensive Audit Tool | Python, Linux POSIX, Bash, Security Sandboxing | 🟢 Open Source | [GitHub Repository](https://github.com/SHAHADPATHAN/Environmental-Variable-Exploit) |
+![React 19.2](https://img.shields.io/badge/React-19.2-141414?style=flat-square&logo=react&logoColor=61DAFB)
+![TanStack Start 1.168.61](https://img.shields.io/badge/TanStack_Start-1.168.61-141414?style=flat-square&logo=tanstack&logoColor=FF7025)
+![TanStack Router 1.170.42](https://img.shields.io/badge/TanStack_Router-1.170.42-141414?style=flat-square&logo=tanstack&logoColor=FF7025)
+![TypeScript 5.8](https://img.shields.io/badge/TypeScript-5.8-141414?style=flat-square&logo=typescript&logoColor=3178C6)
+![Tailwind CSS 4.2](https://img.shields.io/badge/Tailwind_CSS-4.2-141414?style=flat-square&logo=tailwindcss&logoColor=38BDF8)
+![Vite 8.2](https://img.shields.io/badge/Vite-8.2-141414?style=flat-square&logo=vite&logoColor=A78BFA)
+![Nitro v3](https://img.shields.io/badge/Nitro_SSR-v3_Vercel-141414?style=flat-square&logo=vercel&logoColor=F5F5F5)
+![Motion 13.1](https://img.shields.io/badge/Motion-13.1-141414?style=flat-square&logo=framer&logoColor=F5F5F5)
+![Simple Icons 16.41](https://img.shields.io/badge/Simple_Icons-16.41-141414?style=flat-square&logo=simpleicons&logoColor=F5F5F5)
+![Vercel Analytics 2.0](https://img.shields.io/badge/Vercel_Analytics-2.0-141414?style=flat-square&logo=vercel&logoColor=34D399)
 
----
-
-### 1. 🛡️ AegisAI — Autonomous Multi-Agent VAPT Platform
-> **Under Active Development | GTU-GSET Undergraduate Capstone R&D Project**  
-> *Engineered by Shahad Pathan, Vedant Chauhan, and Divy under the faculty guidance of Dr. Deepak Upadhyay.*  
-> **Source Repository**: [github.com/vedant1506/AegisAi](https://github.com/vedant1506/AegisAi)
-
-```
-       ┌─────────────────────────────┐         ┌─────────────────────────────┐
-       │   GitHub Source Code Repo   │         │    Live Staging URL Endpoint│
-       └──────────────┬──────────────┘         └──────────────┬──────────────┘
-                      │                                       │
-                      ▼                                       ▼
-       ┌─────────────────────────────┐         ┌─────────────────────────────┐
-       │ Tree-Sitter AST Route Parser│         │ Playwright Headless Crawler │
-       │ (Extracts Endpoint Schemas) │         │ (Maps Stateful Transitions) │
-       └──────────────┬──────────────┘         └──────────────┬──────────────┘
-                      │                                       │
-                      └───────────────────┬───────────────────┘
-                                          │
-                                          ▼
-                       ┌─────────────────────────────────────┐
-                       │    LangGraph Multi-Agent Engine     │
-                       │ [Recon → Reasoning → Verification]  │
-                       │ Fine-Tuned 7B/8B QLoRA Code Models  │
-                       └──────────────────┬──────────────────┘
-                                          │
-                     ┌────────────────────┴────────────────────┐
-                     ▼                                         ▼
-       ┌─────────────────────────────┐         ┌─────────────────────────────┐
-       │ Active Dual-User Proof of   │         │ Automated GitHub Remediation│
-       │ Concept Verification (BOLA) │         │ Pull Request Patch Synthesis│
-       └─────────────────────────────┘         └─────────────────────────────┘
-```
-
-- **The Problem**: Web application security is fractured between Static Analysis (SAST) which generates massive false positive alerts without reachability context, and Dynamic Testing (DAST) which is blind to source code and cannot generate code-level fixes. Critically, both approaches fail on multi-step authorization flaws like **BOLA/IDOR** (OWASP API Top 10 #1).
-- **The Solution**: An autonomous hybrid platform ingesting both repository source code and a live sandbox URL. An autonomous Playwright crawler maps routes and multi-user state transitions, a Tree-Sitter AST parser extracts function decorators, and a locally fine-tuned 7B/8B code model reasons across tenants to actively verify exploit payloads and automatically author merge-ready GitHub pull request patches.
-- **Key Capabilities**:
-  - **LangGraph Multi-Agent Orchestration**: State graph executing sequential and cyclic *Reconnaissance → Reasoning → Verification* agents.
-  - **Fine-Tuned Exploit Reasoning**: Domain fine-tuned Qwen2.5-Coder / Llama-3 code models using QLoRA (4-bit quantization via Unsloth) specifically trained on business logic flaw datasets.
-  - **Dual-User Proof-of-Concept Verification**: Multi-tenant token isolation in headless Playwright eliminates false positives before developer notification.
-  - **Automated Pull Request Remediations**: AST-guided patch synthesizer writes accurate code diffs and pushes remediated branches to GitHub.
-
----
-
-### 2. 🏛️ PRISM — Predictive Infrastructure & Risk Monitoring Platform
-> **Smart India Hackathon 2026 (Problem Statement: SIH26103)**  
-> *Developed for the Ministry of Statistics and Programme Implementation (MoSPI).*  
-> **Source Repository**: [github.com/vedant1506/SIH-26](https://github.com/vedant1506/SIH-26)
-
-<div align="center">
-  <img src="./public/projects/prism-ai.png" alt="PRISM Geospatial Infrastructure Intelligence Map" width="90%" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);" />
-  <p><em>PRISM Geospatial Command Map showing Pan-India monitoring across 1,981 central projects and live Kadapa Airport dossier.</em></p>
 </div>
 
-- **The Problem**: India's central sector monitors 1,981+ major infrastructure projects valued at **₹42.78+ Lakh Crore**. Traditional oversight depended on static, lagging 160-page PDF Flash Reports and retrospective meetings, causing schedule slips and budget escalations to compound undetected across ministries.
-- **The Solution**: An enterprise predictive intelligence engine that combines dual XGBoost regression/classification models with TreeSHAP factor attributions, an ephemeral RAM-based PDF table parser (<40s ingestion for 160-page reports), dynamic S-curve early warnings, and an authoritative Survey of India compliant GIS engine with 100% boundary containment.
-- **Key Capabilities**:
-  - **Dual-Engine Machine Learning**: Concurrently predicts timeline slippage (in months) and financial escalation (₹ Crores) with individual TreeSHAP feature importance attributions.
-  - **Dynamic S-Curve Tracking**: Logistic mathematical modeling tracking planned vs. actual progress divergence with stagnation alerts.
-  - **Authoritative Geolocation Engine**: Resolves 100% of 1,981 projects with zero coordinate errors and strict state boundary containment verified via Shapely polygons.
-  - **Ephemeral PDF Ingestion**: Extracts complex nested government tables directly in volatile memory, calculating SHA-256 integrity hashes to eliminate database pollution.
+---
+
+## Table of Contents
+
+- [Executive Summary](#-executive-summary)
+- [At-a-Glance Snapshot](#-at-a-glance-snapshot)
+- [Signature Portfolio Features](#-signature-portfolio-features)
+- [Design System & Typography](#-design-system--typography)
+- [System Architecture & Data Flow](#-system-architecture--data-flow)
+- [Featured Engineering Systems](#-featured-engineering-systems)
+- [Professional Experience](#-professional-experience)
+- [Verified Certifications & Honors](#-verified-certifications--honors)
+- [Technical Arsenal (30 Skills)](#-technical-arsenal-30-skills)
+- [Repository Structure](#-repository-structure)
+- [Local Development & Verification](#-local-development--verification)
+- [Configuration & Environment Variables](#-configuration--environment-variables)
+- [Security & Production Hardening](#-security--production-hardening)
+- [Deployment](#-deployment)
+- [Recruiter Connect](#-recruiter-connect)
 
 ---
 
-### 3. 🎨 Wriper AI — High-Performance AI Background Remover
-> **Production AI Micro-SaaS**  
-> **Live Web Application**: [wriper.vercel.app](https://wriper.vercel.app) • **Source**: [github.com/SHAHADPATHAN/wriper-ai-background-remover](https://github.com/SHAHADPATHAN/wriper-ai-background-remover)
+## 🧭 Executive Summary
 
-<div align="center">
-  <img src="./public/projects/wriper-ai.png" alt="Wriper AI Workspace" width="90%" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);" />
-</div>
+This repository powers **[shahadpathan.vercel.app](https://shahadpathan.vercel.app)** — a minimalist, recruiter-focused engineering portfolio built with a disciplined single-accent visual system (`#0A0A0A` obsidian dark surface, `#FAF9F7` warm paper light surface, and `#FF7025` orange accent).
 
-- **The Problem**: Conventional background removal tools require heavy desktop installations or expensive subscription services with restrictive processing quotas.
-- **The Solution**: An in-browser intelligence tool powered by neural segmentation models (U2Net) and the HTML5 Canvas 2D API for sub-second edge isolation.
-- **Key Highlights**:
-  - Drag-and-drop file upload with optimistic UI state transitions.
-  - Client-side down-sampling for real-time previewing, preserving memory while exporting full-resolution transparent PNGs.
-  - Fine edge feathering filters preserving complex outlines (hair, translucent glass, foliage).
+Every section is backed by strongly typed data modules in `src/data/`, server-side rendered via **TanStack Start + Nitro v3 (Vercel preset)**, and optimized for instant responsiveness across desktop, tablet, and mobile viewports.
+
+**Core Focus Areas**
+
+- **Applied AI & Multi-Agent Systems** — LangGraph agent orchestration, QLoRA fine-tuned code reasoning models, Computer Vision (OpenCV / U2Net), and explainable XGBoost + TreeSHAP pipelines.
+- **Data Science & Engineering** — Statistical modeling, feature engineering, ETL workflows, imbalanced learning (SMOTE), and volatile-memory PDF table parsing.
+- **Full-Stack & UI Engineering** — React 19 concurrent rendering, type-safe routing, serverless edge SSR, FastAPI backends, and crisp hardware-accelerated motion design.
 
 ---
 
-### 4. 📹 VidSnap AI — Automated Video Intelligence Tool
-> **Production Video Analytics Engine**  
-> **Live Web Application**: [vidsnapai-k36i.onrender.com](https://vidsnapai-k36i.onrender.com) • **Source**: [github.com/SHAHADPATHAN/VidsnapAi](https://github.com/SHAHADPATHAN/VidsnapAi)
+## 📊 At-a-Glance Snapshot
 
-<div align="center">
-  <img src="./public/projects/vidsnap-ai.png" alt="VidSnap AI Interface" width="90%" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);" />
-</div>
-
-- **The Problem**: Extracting high-fidelity, meaningful keyframes from long-form video files is labour-intensive and prone to missing crucial scene shifts.
-- **The Solution**: A high-throughput Python and FastAPI backend utilizing OpenCV color histogram delta variance to detect scene boundaries and isolate optimal frames automatically.
-- **Key Highlights**:
-  - Streamed chunk decoding preventing CPU and memory spikes during 1080p/4K video ingestion.
-  - Automated timestamp indexing and high-resolution JPEG/PNG snapshot generation.
-  - Deployed containerized microservice on Render PaaS.
+| Metric | Current Value | Source of Truth |
+| :--- | :--- | :--- |
+| **Engineering Major** | B.E. Computer Engineering (GTU, Class of 2028) | `src/data/experience.ts` |
+| **Featured Projects** | **7** engineering systems & case studies (3 live web apps) | `src/data/projects.ts` |
+| **Industry Experience** | **4** internships & leadership roles (incl. ISRO-affiliated) | `src/data/experience.ts` |
+| **Verified Credentials** | **11** entries / **12** certificate documents (dual Cisco bundle) | `src/data/awards.ts` |
+| **Technical Skills** | **30** categorized skills across 5 engineering domains | `src/data/skills.ts` |
+| **GitHub Contributions** | Real-time live calendar synced directly from GitHub | `src/lib/githubActivity.ts` |
+| **Build Output** | Client + SSR + Nitro Vercel Serverless (`nodejs24.x`) | `vite.config.ts` |
+| **Security Posture** | Patched `CVE-2026-102989` (`@tanstack/react-start@1.168.61`) | `package.json` |
 
 ---
 
-### 5. 🛡️ VimaBazzar — Modern Insurance & Financial Platform
-> **Live Web Portal**: [vimabazzar.vercel.app](https://vimabazzar.vercel.app/) • **Source**: [github.com/SHAHADPATHAN/vimabazzar](https://github.com/SHAHADPATHAN/vimabazzar)
+## ✨ Signature Portfolio Features
 
-<div align="center">
-  <img src="./public/projects/vimabazzar.png" alt="VimaBazzar Interface" width="90%" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);" />
-</div>
-
-- **The Problem**: Insurance policy comparison interfaces are frequently cluttered, slow to load, and frustrating on mobile screens.
-- **The Solution**: A responsive, accessible, mobile-first web interface designed with clean semantic architecture, fluid CSS typography, and optimized asset delivery via Vercel Edge.
-
----
-
-### 6. 📊 Practical Data Science & Statistical Analysis (PDS-Practical)
-> **Open-Source Data Science & ML Benchmarking Suite**  
-> **Source Repository**: [github.com/SHAHADPATHAN/PDS-PRACTICAL](https://github.com/SHAHADPATHAN/PDS-PRACTICAL)
-
-- **The Scope**: A comprehensive, modular suite of data science workflows covering the entire lifecycle:
-  - **Data Ingestion & Cleaning**: Outlier detection, handling missing data, and schema validation.
-  - **Feature Engineering**: Categorical encoding, MinMax/Standard scaling, and polynomial features using Pandas and NumPy.
-  - **Class Imbalance Solutions**: Implementation of SMOTE oversampling and stratified k-fold splits.
-  - **Model Training & Evaluation**: Scikit-Learn benchmarks (Random Forest, Logistic Regression, Gradient Boosting) evaluated via ROC-AUC, precision-recall, and confusion matrices.
+| Feature | Implementation | Engineering Details |
+| :--- | :--- | :--- |
+| **SP Particle Intro Overlay** | `src/components/portfolio-fixes/InitialLoader.tsx` + `drawSP.mjs` | Fixed full-viewport canvas intro assembling flowing particles into `SP` initials on every load/refresh. React 19 Strict Mode safe, draws frame 0 immediately, supports **Skip** button & `Escape`, respects `prefers-reduced-motion`, fades smoothly in 260 ms. |
+| **Interactive Particle Hero** | `src/components/shahad/Hero.tsx` + `ParticleArt.tsx` | Mouse-responsive orange particle artwork driven by original WebP assets and JSON motion paths (`public/shahad/art0–2.*`). Defaults to the **Neural Knot** with shape switching, pause/play controls, `Ctrl + K` shortcut, and green availability dot. |
+| **Floating Glass Pill Navbar** | `src/components/Navbar.tsx` + `BrandLogo.tsx` | Centered frosted-glass capsule (`backdrop-blur-xl`) with spring-animated sliding orange active indicator (`layoutId="navbar-active-pill"`), compact `SHAHAD.PATHAN` mark, theme toggle, Resume CTA, and mobile glass menu. |
+| **Editorial About Section** | `src/components/sections/About.tsx` | Oversized translucent `ENGINEER` backdrop wordmark, clean two-paragraph recruiter summary, direct links (`Get in Touch`, `Resume`, `GitHub`, `LinkedIn`), and alpha-matted transparent portrait (`public/shahad-profile.png`). |
+| **Live GitHub Activity Heatmap** | `src/lib/githubActivity.ts` + `GitHubActivity.tsx` | TanStack Start `createServerFn` fetching **directly from GitHub's official contributions calendar** (`cache: "no-store"`, 2-minute TTL) to eliminate third-party proxy lag. Optional `GITHUB_TOKEN` GraphQL upgrade for private contributions, `jogruber.de` backup, and deterministic offline fallback (`activity.ts`). |
+| **Scroll-Driven Technical Arsenal** | `src/components/sections/Skills.tsx` + `TechBrandIcon.tsx` | Pinned sticky viewport showcase (`h-[340vh] md:h-[420vh]`) powered by native `window` scroll + `rAF` that highlights **one official brand logo and name at a time** across 16 core technologies using `simple-icons`. Automatically falls back to a static grid when `prefers-reduced-motion` is enabled. |
+| **Hover-Accordion Experience** | `src/components/sections/Experience.tsx` | Desktop horizontal accordion (`lg+`) where hovered/focused cards expand with an orange top-edge glow, concise summary, orange-dot highlights, and real brand-logo skill pills. Collapsed rails display year, glowing marker, and `HOVER →` cue. Converts to a vertical tap accordion on mobile/tablet. |
+| **Dual-Tone Heading System** | `src/components/sections/SectionHeading.tsx` | Automatic `foreground` + orange `text-primary` split on section and case-study headings (with optional `accent` override), giving every route consistent visual rhythm across dark and light modes. |
+| **3D Tilt Awards & Glass Inspector** | `src/components/sections/Awards.tsx` | Domain filtering, live search, horizontal carousel, dual-document switcher for bundled credentials (Cisco course completion + official award), and translucent frosted-glass fullscreen viewer with zoom, rotation, keyboard shortcuts, and verification links. |
+| **Compact Responsive Resume Viewer** | `src/components/sections/ResumeSection.tsx` + `ResumeViewer.tsx` | 2-column recruiter layout showing the entire `/resume-preview.png` edge-to-edge inline with zero native scrollbars. Clicking **Expand** opens a fullscreen modal (native PDF iframe on desktop fine-pointer browsers; 100%–350% zoom + Fit Width on mobile). |
+| **Minimal "Let's Connect" Hub** | `src/components/sections/Contact.tsx` | Centered form card backed by `formsubmit.co` AJAX delivery (no mail-client redirect), high-contrast full-width submit button, 4-card direct-connect grid (`Email`, `LinkedIn`, `GitHub`, `Phone & WhatsApp`), location bar, and WhatsApp/Call/Copy modal. |
+| **On-Device Shahad AI Assistant** | `src/components/chat/PortfolioChatbot.tsx` + `aiInferenceEngine.ts` | Zero-cost client-side semantic inference engine answering questions about projects, internships, skills, certificates, education, and contact info with monochrome Lucide quick-actions and Web Speech read-aloud support. |
 
 ---
 
-### 7. 🔒 Environment Variable Security & Defensive Audit
-> **Defensive Security & Systems Hardening Tool**  
-> **Source Repository**: [github.com/SHAHADPATHAN/Environmental-Variable-Exploit](https://github.com/SHAHADPATHAN/Environmental-Variable-Exploit)
+## 🎨 Design System & Typography
 
-- **The Scope**: A security research tool exploring environment variable leakage vectors, subprocess token inheritance risks, and Unix permission isolation techniques. Includes automated scripts to detect sensitive credentials exposed in processes and provides hardening recipes.
+Centralized CSS custom properties and Tailwind v4 design tokens live in [`src/styles.css`](./src/styles.css) and [`src/components/shahad/shahad.css`](./src/components/shahad/shahad.css).
 
----
+### Color Palette
 
-## 💼 Professional Industry Experience
+| Role | Dark Theme (Default) | Light Theme | Token |
+| :--- | :--- | :--- | :--- |
+| Main Background | `#0A0A0A` | `#FAF9F7` | `--background` |
+| Card / Surface | `#141414` | `#FFFFFF` | `--surface` |
+| Hover Surface | `#1C1C1C` | `#F3F2F0` | `--surface-2` |
+| Primary Heading | `#F5F5F5` | `#111111` | `--foreground` |
+| Body Copy | `#C4C4C4` | `#3F3F46` | `--body` |
+| Secondary / Metadata | `#A3A3A3` / `#949494` | `#52525B` / `#71717A` | `--muted-foreground` / `--meta` |
+| Primary Accent | `#FF7025` | `#C24B0A` | `--primary` |
+| Accent Hover | `#FF8A4C` | `#A93F06` | `--primary-bright` |
+| Border | `#292929` | `#E4E4E7` | `--border` |
+| Availability Dot | `#34D399` | `#059669` | `--availability` |
 
-```
-┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                   PROFESSIONAL CAREER TIMELINE                                   │
-├───────────────────────┬──────────────────────────────────────────┬───────────────────────────────┤
-│ PERIOD                │ ROLE & ORGANIZATION                      │ WORK TYPE & LOCATION          │
-├───────────────────────┼──────────────────────────────────────────┼───────────────────────────────┤
-│ Sept 2025 – Oct 2025  │ Web Development Intern @ Oasis Infobyte  │ Remote (India)                │
-│ April 2025 – Nov 2025 │ Student Partner (ISP) @ Internshala      │ Remote / Campus (8 months)    │
-│ Nov 2024 – Jan 2025   │ Space Systems Trainee @ Agnirva (ISRO)   │ Remote / Aerospace (3 months) │
-│ June 2026 – July 2026 │ Social Work Intern @ Rotary International│ On-site (Visnagar, Gujarat)   │
-└───────────────────────┴──────────────────────────────────────────┴───────────────────────────────┘
-```
+### Typography Hierarchy
 
-### 1. Oasis Infobyte — Web Development Intern
-- **Duration**: September 2025 – October 2025 | **Location**: India (Remote)
-- **Role Summary**: Built accessible, responsive web applications using modern frontend component architectures.
-- **Key Contributions**:
-  - Engineered cross-browser layouts and mobile-first responsive interfaces using React, JavaScript, and CSS3.
-  - Strengthened rapid delivery skills through fast-paced, sprint-driven engineering projects.
-  - Applied Git workflows for clean version control and collaborative code reviews.
-
-### 2. Internshala — Internshala Student Partner (ISP)
-- **Duration**: April 2025 – November 2025 (8 months) | **Location**: Gujarat, India (Remote)
-- **Role Summary**: Selected campus representative leading technical upskilling initiatives and career readiness programs.
-- **Key Contributions**:
-  - Coordinated high-impact student engagement campaigns connecting university cohorts with internships and technical training.
-  - Facilitated technical webinars, resume preparation workshops, and career readiness sessions over an 8-month tenure.
-  - Cultivated public speaking, community outreach, and digital leadership skills.
-
-### 3. Agnirva Space Community (ISRO Registered Space Tutor) — Internship Trainee
-- **Duration**: November 2024 – January 2025 (3 months) | **Location**: Gujarat, India (Remote)
-- **Role Summary**: Completed an intensive 80-hour space engineering and telemetry curriculum recognized by IN-SPACE / DPIIT.
-- **Key Contributions**:
-  - Analyzed orbital mechanics, satellite telemetry, and payload system designs.
-  - Performed data analytics using Python to evaluate simulated trajectory datasets.
-  - Collaborated with cross-functional teams exploring space research workflows.
-
-### 4. Rotary International — Social Work & Community Intern
-- **Duration**: June 2026 – July 2026 (2 months) | **Location**: Visnagar, Gujarat, India (On-site)
-- **Role Summary**: Led community welfare, youth civic engagement, and grassroots development programs.
-- **Key Contributions**:
-  - Managed on-ground logistics for educational outreach and public welfare initiatives.
-  - Coordinated with local volunteer teams to execute community engagement events.
+- **Display / Headings** — `Space Grotesk` (700 section & hero titles, 600 card headings)
+- **Body / UI / Nav / Buttons** — `Inter` (400 body copy with `1.5–1.7` line-height, 500 nav & labels, 600 buttons)
+- **Code / Technical Metadata** — `JetBrains Mono` (strictly scoped to code identifiers, credential IDs, and technical metadata)
 
 ---
 
-## 🎓 Education & Academic Foundations
-
-<div align="center">
-  <img src="./public/screenshots/about-preview.png" alt="Education and Academic Journey" width="95%" style="border-radius: 12px; box-shadow: 0 15px 35px rgba(0,0,0,0.5);" />
-</div>
-
-<br />
-
-### 🏛️ Gujarat Technological University (GTU) — School of Engineering and Technology (SET)
-- **Degree**: Bachelor of Engineering (B.E.) in Computer Engineering
-- **Timeline**: June 2024 – May 2028 (Expected) | **Status**: Class of 2028 (In Progress)
-- **Specialization**: Artificial Intelligence, Data Science Pipelines, and Core Computing Systems.
-- **Key Curriculum & Competencies**:
-  - Data Structures & Algorithms (DSA), Object-Oriented Programming (OOP in C++ & Python).
-  - Database Management Systems (SQL & Relational Schemas), Operating Systems, and Computer Networks.
-  - Machine Learning architectures, Computer Vision pipelines, and Predictive Modeling.
-- **Institutional Representation**:
-  - Represented GTU at the **Indian Institute of Technology (IIT) Guwahati TechExpo**.
-  - Represented GTU at the **NHAI National Road Safety Hackathon** (Ministry of Road Transport & Highways).
-  - Co-lead builder for **AegisAI** (Capstone VAPT Platform) and **PRISM** (Smart India Hackathon 2026).
-
-### 🏫 Shri J.M. Chaudhary Sarvajanik Vidyalaya
-- **Stream**: Higher Secondary (H.S.C) & Secondary (S.S.C) — Science Stream
-- **Timeline**: June 2020 – March 2024 | **Location**: Mehsana, Gujarat, India
-- **Foundation**: Rigorous foundation in Advanced Calculus, Linear Algebra, Physics, and Computer Science fundamentals.
-
----
-
-## 🏆 11+ Verified Global Certifications & Credentials
-
-The portfolio includes an interactive **3D Hardware-Accelerated Tilt Showcase** and **Fullscreen Lightbox Inspector** verifying every certificate:
-
-<div align="center">
-  <img src="./public/screenshots/certificates-preview.png" alt="3D Certificate Hub" width="95%" style="border-radius: 12px; box-shadow: 0 15px 35px rgba(0,0,0,0.5);" />
-</div>
-
-<br />
-
-| Certification / Honor | Issuing Authority | Issue Date | Domain | Credential ID | Official Verification Link |
-|:---|:---|:---|:---|:---|:---|
-| **Oracle Cloud Infrastructure 2025 AI Foundations Associate** | Oracle University | Feb 13, 2026 | AI & Cloud | `325886566OCI25AICFA` | [Verify Credential](https://catalog-education.oracle.com/ords/certview/sharebadge?id=325886566OCI25AICFA) |
-| **National Road Safety Hackathon 2025** | NHAI & MoRTH | 2025 | Hackathons | `NHAI-RSH-2025-SP` | [Verify Credential](https://unstop.com/certificate-preview/d47b9653-f084-46f2-a917-c910fcc38a4e) |
-| **IIT Guwahati TechExpo Participation** | IIT Guwahati & Unstop | 2025 | Academic | `UNSTOP-IITG-TECHEXPO-SP` | [Verify Credential](https://unstop.com/certificate-preview/2620a4b7-e723-42be-ac0f-85a7b60b9bdb) |
-| **What is Data Science?** | IBM (via Coursera) | July 06, 2026 | Data Science | `ERHFN1IDMW5Y` | [Verify Credential](https://coursera.org/verify/ERHFN1IDMW5Y) |
-| **Generative BI with Amazon Q in QuickSight** | Amazon Web Services (AWS) | Feb 05, 2026 | AI & Cloud | `AWS-TR-2026-QBI` | [AWS Training](https://aws.amazon.com/training/) |
-| **Networking Basics Course Completion** | Cisco Networking Academy | Aug 01, 2026 | Cybersecurity | `CISCO-NET-BASICS-2026` | [Credly Badge](https://www.credly.com/badges/78e55acc-dd92-41a0-bed5-d37d734b90ed) |
-| **The Agnirva Space Internship Program** | Agnirva (ISRO Space Tutor) | Jan 12, 2025 | Space & Tech | `AGNIRVA-ISRO-2025-SP` | [Agnirva Portal](https://agnirva.com) |
-| **Complete 2026 Python Bootcamp** | CodeWithHarry | Feb 11, 2026 | Programming | `CWH-COMPLETE-PYTHON-...` | [CodeWithHarry](https://www.codewithharry.com) |
-| **5-Day Basics of AI Workshop** | TechVritti & Microsoft Learn | Nov 08, 2024 | AI & Cloud | `MSFT-TECHVRITTI-AI-2024` | [Microsoft Learn](https://learn.microsoft.com/credentials/) |
-| **Cyber Security Pledge for Students** | MeitY / ISEA & C-DAC | Jan 28, 2026 | Cybersecurity | `ISEA/PDG/STUDENT/068708` | [Verify ISEA](https://infosecawareness.in/validate-certificate?certid=ISEA/PDG/STUDENT/068708) |
-| **National Cyber Security Awareness - Email Security** | MeitY / ISEA Phase-II | 2026 | Cybersecurity | `ISEA/NCSAM/EMLSEC/33731` | [Verify ISEA](https://infosecawareness.in/validate-certificate?certid=ISEA/NCSAM/EMLSEC/33731) |
-
----
-
-## 🛠️ Complete Technical Skills Matrix
-
-```
-╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-║                                        ENGINEERING COMPETENCY MATRIX                                      ║
-╠═══════════════════════╦═══════════════════════════════════════════════════════════╦═══════════════════════╣
-║ DOMAIN                │ TECHNOLOGIES & TOOLS                                      │ PRODUCTION PROFICIENCY║
-╠═══════════════════════╬═══════════════════════════════════════════════════════════╬═══════════════════════╣
-║ 🐍 Languages          │ Python, SQL, TypeScript, JavaScript, C++, C, Bash Shell   │ Production Ready      ║
-║ 🧠 AI & Data Science  │ Machine Learning, Computer Vision, Pandas, NumPy,         │ Production Ready      ║
-║                       │ Scikit-Learn, XGBoost, TreeSHAP, OpenCV, Generative AI    │                       ║
-║ 🌐 Frontend UI        │ React 19, TanStack Start & Router, Next.js 15/16,         │ Production Ready      ║
-║                       │ Tailwind CSS v4, Motion, Vite, HTML5 Canvas 2D API        │                       ║
-║ 🗄️ Databases          │ PostgreSQL, Supabase, MySQL, MongoDB, SQLite, Redis       │ Production Ready      ║
-║ ⚙️ DevOps & Tooling   │ FastAPI, Docker, Linux, Git, GitHub Actions, Vercel Edge, │ Production Ready      ║
-║                       │ Render PaaS, Playwright, Postman, n8n, VS Code            │                       ║
-╚═══════════════════════╩═══════════════════════════════════════════════════════════╩═══════════════════════╝
-```
-
----
-
-## 🏛️ System Architecture & Engineering Highlights
+## 🏛️ System Architecture & Data Flow
 
 ```mermaid
-graph TD
-    Client[Web Client / Mobile Browser] -->|HTTP/2 & HTTPS| VercelEdge[Vercel Global Edge Network]
-    VercelEdge -->|Streaming SSR| NitroServer[Nitro SSR Engine / Serverless Preset]
-    NitroServer -->|Hydration Stream| TanStackStart[TanStack Start Framework]
-    
-    subgraph Frontend Core Architecture
-        TanStackStart --> Router[TanStack Router v1 - 100% Type-Safe]
-        Router --> React19[React 19 Concurrent UI Components]
-        React19 --> Motion[Motion Engine - 60 FPS Hardware Glare & Tilt]
-        React19 --> TailwindTokens[Tailwind CSS v4 + OKLCH Design Tokens]
-        React19 --> Chatbot[Local Semantic AI Inference Engine - Shahad AI]
-    end
-    
-    subgraph Dynamic State & Media Tier
-        React19 --> Lightbox[Fullscreen Certificate Inspector Modal]
-        React19 --> DualScrollbars[Touch Drag-to-Scroll Horizontal Tracks]
-        React19 --> DirectDial[Direct Telephony URI: tel:+919913031752]
-    end
-    
-    subgraph Verified Immutable Data Layer
-        React19 --> DataProfile[profile.ts - Real Contact & Meta]
-        React19 --> DataProjects[projects.ts - 7 Production Case Studies]
-        React19 --> DataExp[experience.ts - 4 Internships & GTU '28]
-        React19 --> DataAwards[awards.ts - 11 Global Verified Certs]
-        React19 --> DataSkills[skills.ts - 25+ Categorized Skills]
-    end
-```
+flowchart TD
+    Browser["Client Browser (Desktop / Tablet / Mobile)"] -->|HTTPS| Edge["Vercel Global Edge Network"]
+    Edge -->|Streaming SSR| Nitro["Nitro v3 Serverless Runtime (nodejs24.x)"]
+    Nitro -->|Hydration| Start["TanStack Start 1.168.61"]
 
-### Key Engineering Pillars:
-1. **Full-Stack SSR with Nitro & TanStack Start**: Server-side rendering combined with client-side hydration eliminates Content Layout Shift (CLS) and guarantees sub-second Time to First Byte (TTFB).
-2. **Accessible OKLCH Color Engine**: Tailored perceptual color tokens ensure clean contrast ratios across both dark and light modes, eliminating washed-out color gamuts.
-3. **On-Device "Shahad AI" Semantic Engine**: Zero-latency, client-side inference engine (`SeniorAIInferenceEngine`) running multi-intent classification. Answers queries regarding Shahad's background, projects, degrees, and internships with 100% factual accuracy without external API costs or rate-limiting.
-4. **Hardware-Accelerated 3D Tilt**: High-performance certificate cards utilize `requestAnimationFrame` perspective math for smooth 3D mouse tracking without triggering component re-renders.
-5. **Interactive Lightbox Inspector**: Full keyboard accessibility (`+` zoom in, `-` zoom out, `0` reset, `←`/`→` slide navigation, `Esc` dismiss), accompanied by an interactive scrubber progress bar.
-6. **Custom Horizontal Scrollbars**: Dedicated drag-to-scroll tracks for Experience and Education featuring chevron controls and touch dragging.
-7. **Direct Telephony Integration**: Native dial link (`tel:+919913031752`) and WhatsApp API bridge for one-click communication.
+    subgraph App["Application Core"]
+        Start --> Router["TanStack Router 1.170.42 (Type-Safe)"]
+        Router --> Home["Index Route (/)"]
+        Router --> Projects["Projects Routes (/projects & /projects/$slug)"]
+        Home --> Intro["SP Particle Intro Canvas"]
+        Home --> Hero["ParticleArt Hero (WebP + JSON Paths)"]
+        Home --> Sections["About · GitHub · Arsenal · Projects · Experience · Awards · Resume · Contact"]
+        Home --> AI["Shahad AI On-Device Engine + Chatbot"]
+        Home --> Analytics["@vercel/analytics"]
+    end
+
+    subgraph GH["Live GitHub Activity ServerFn (2-min TTL Cache)"]
+        Fn["getGitHubActivity()"]
+        Fn -->|"1. If GITHUB_TOKEN set"| GQL["GitHub GraphQL API (incl. private)"]
+        Fn -->|"2. Default (real-time)"| HTML["github.com/users/SHAHADPATHAN/contributions"]
+        Fn -->|"3. Backup proxy"| Proxy["github-contributions-api.jogruber.de"]
+        Fn -.->|"4. Offline fallback"| Static["src/components/shahad/activity.ts"]
+    end
+
+    Sections --> Fn
+
+    subgraph Data["Immutable Typed Data Layer (src/data/)"]
+        D1["profile.ts · social.ts · navigation.ts"]
+        D2["projects.ts (7 case studies)"]
+        D3["experience.ts (4 roles + GTU '28)"]
+        D4["awards.ts (11 entries / 12 certs)"]
+        D5["skills.ts (30 skills / 5 domains)"]
+    end
+
+    App --> Data
+```
 
 ---
 
-## 📁 Repository Directory Structure
+## 🚀 Featured Engineering Systems
 
-```
+| Project | Domain | Stack | Status | Links |
+| :--- | :--- | :--- | :--- | :--- |
+| **AegisAI** | Autonomous AI Security | Python, FastAPI, LangGraph, QLoRA, Playwright, Tree-Sitter | Active R&D (GTU Capstone) | [GitHub](https://github.com/vedant1506/AegisAi) |
+| **PRISM** | National Infra AI (SIH 2026) | Next.js 16, React 19, FastAPI, XGBoost, TreeSHAP, Leaflet | SIH26103 / MoSPI | [GitHub](https://github.com/vedant1506/SIH-26) |
+| **Wriper AI** | Computer Vision SaaS | React 19, TypeScript, U2Net ML, Tailwind CSS, Canvas API | Live in Production | [Live](https://wriper.vercel.app) · [GitHub](https://github.com/SHAHADPATHAN/wriper-ai-background-remover) |
+| **VidSnap AI** | Video Intelligence | Python, FastAPI, OpenCV, Render PaaS | Live in Production | [Live](https://vidsnapai-k36i.onrender.com) · [GitHub](https://github.com/SHAHADPATHAN/VidsnapAi) |
+| **VimaBazzar** | Financial Web Portal | HTML5, CSS3, JavaScript, Vercel Edge | Live in Production | [Live](https://vimabazzar.vercel.app/) · [GitHub](https://github.com/SHAHADPATHAN/vimabazzar) |
+| **PDS-Practical** | Data Science & ML Suite | Python, Pandas, NumPy, Scikit-Learn, Matplotlib | Open Source | [GitHub](https://github.com/SHAHADPATHAN/PDS-PRACTICAL) |
+| **Env Security** | Defensive Security Audit | Python, Linux POSIX, Bash | Open Source | [GitHub](https://github.com/SHAHADPATHAN/Environmental-Variable-Exploit) |
+
+<details>
+<summary><strong>Preview Production Case Studies (PRISM, Wriper AI, VidSnap AI, VimaBazzar)</strong></summary>
+
+<br />
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./public/projects/prism-ai.png" alt="PRISM Infrastructure AI" width="100%" />
+      <br /><sub><strong>PRISM</strong> — Geospatial monitoring across 1,981 central sector projects (SIH 2026)</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./public/projects/wriper-ai.png" alt="Wriper AI Background Remover" width="100%" />
+      <br /><sub><strong>Wriper AI</strong> — In-browser neural background removal with U2Net + Canvas API</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./public/projects/vidsnap-ai.png" alt="VidSnap AI Video Intelligence" width="100%" />
+      <br /><sub><strong>VidSnap AI</strong> — Automated keyframe extraction using OpenCV histogram deltas</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./public/projects/vimabazzar.png" alt="VimaBazzar Web Platform" width="100%" />
+      <br /><sub><strong>VimaBazzar</strong> — Responsive insurance & financial comparison portal</sub>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<details>
+<summary><strong>Deep Dive: AegisAI & PRISM Architectures</strong></summary>
+
+<br />
+
+- **AegisAI — Autonomous Multi-Agent VAPT Platform** (GTU Capstone R&D, guided by Dr. Deepak Upadhyay; built with Vedant Chauhan & Divy):
+  - Combines **Tree-Sitter AST route parsing** with **Playwright stateful crawling** to bridge SAST/DAST blind spots.
+  - Uses **LangGraph** (`Recon → Reasoning → Verification`) with QLoRA-fine-tuned 7B/8B code models to verify multi-tenant authorization flaws (BOLA/IDOR) via isolated dual-user PoCs and synthesize remediation pull requests.
+- **PRISM — Predictive Infrastructure & Risk Monitoring** (Smart India Hackathon 2026, `SIH26103`, MoSPI):
+  - Dual **XGBoost + TreeSHAP** models forecast timeline slippage (months) and financial cost escalation (₹ Crores) across 1,981+ central projects.
+  - Includes an **ephemeral in-RAM PDF Flash Report parser** (<40 s for 160-page reports with SHA-256 hashing), dynamic S-curve tracking, and Survey of India compliant polygon boundary verification.
+
+</details>
+
+---
+
+## 💼 Professional Experience
+
+| Role | Organization | Period | Mode / Location |
+| :--- | :--- | :--- | :--- |
+| **Web Development Intern** | Oasis Infobyte | Sep 2025 – Oct 2025 | Remote · India |
+| **Internshala Student Partner (ISP)** | Internshala | Apr 2025 – Nov 2025 (8 mos) | Remote · Gujarat, India |
+| **Internship Trainee — Space Systems** | Agnirva Space Community (ISRO Registered Space Tutor) | Nov 2024 – Jan 2025 (3 mos) | Remote · Gujarat, India |
+| **Social Work & Community Intern** | Rotary International | Jun 2026 – Jul 2026 (2 mos) | On-site · Visnagar, Gujarat |
+
+**Education** — **B.E. Computer Engineering**, Gujarat Technological University (GTU) — School of Engineering and Technology (Jun 2024 – May 2028, Expected) · Focused on AI, Data Science, DSA, OOP, DBMS, OS, and Computer Networks.
+
+---
+
+## 🏆 Verified Certifications & Honors
+
+**11 verified credential entries / 12 official certificate documents** (including the bundled dual Cisco Networking Academy slot), all inspectable inside the frosted-glass modal on the live site:
+
+<details>
+<summary><strong>View Full Credential Registry (11 Entries · Verification Links Included)</strong></summary>
+
+<br />
+
+| Credential | Issuer | Date | Domain | Verification |
+| :--- | :--- | :--- | :--- | :--- |
+| **National Road Safety Hackathon 2025** | NHAI & MoRTH | 2025 | Hackathons | [Verify](https://unstop.com/certificate-preview/d47b9653-f084-46f2-a917-c910fcc38a4e) |
+| **TechExpo — IIT Guwahati** | IIT Guwahati & Unstop | 2025 | Academic | [Verify](https://unstop.com/certificate-preview/2620a4b7-e723-42be-ac0f-85a7b60b9bdb) |
+| **OCI 2025 Certified AI Foundations Associate** | Oracle University | Feb 13, 2026 | AI & Cloud | [Verify](https://catalog-education.oracle.com/ords/certview/sharebadge?id=325886566OCI25AICFA) |
+| **What is Data Science?** | IBM (Coursera) | Jul 06, 2026 | Data Science | [Verify](https://coursera.org/verify/ERHFN1IDMW5Y) |
+| **Generative BI with Amazon Q in QuickSight** | AWS Training | Feb 05, 2026 | AI & Cloud | [Portal](https://aws.amazon.com/training/) |
+| **The Agnirva Space Internship Program (80 hrs)** | Agnirva (ISRO Space Tutor) | Jan 12, 2025 | Space & Tech | [Portal](https://agnirva.com) |
+| **Networking Basics — Completion & Official Award** *(Dual Bundle)* | Cisco Networking Academy | Aug 01, 2026 | Cybersecurity | [Credly](https://www.credly.com/badges/78e55acc-dd92-41a0-bed5-d37d734b90ed) |
+| **Complete 2026 Python Bootcamp** | CodeWithHarry | Feb 11, 2026 | Programming | [Portal](https://www.codewithharry.com) |
+| **5-Day Basics of AI Workshop** | TechVritti & Microsoft Learn | Nov 08, 2024 | AI & Cloud | [Portal](https://learn.microsoft.com/credentials/) |
+| **Cyber Security Pledge for Students** | MeitY / ISEA & C-DAC | Jan 28, 2026 | Cybersecurity | [Verify](https://infosecawareness.in/validate-certificate?certid=ISEA/PDG/STUDENT/068708) |
+| **Email Security & Phishing Defense** | MeitY / ISEA Phase-II | 2026 | Cybersecurity | [Verify](https://infosecawareness.in/validate-certificate?certid=ISEA/NCSAM/EMLSEC/33731) |
+
+</details>
+
+<details>
+<summary><strong>Preview Official Resume Snapshot</strong></summary>
+
+<br />
+
+<p align="center">
+  <img src="./public/resume-preview.png" alt="Shahad Pathan Official Resume Preview" width="60%" />
+</p>
+
+Download directly: [`public/resume.pdf`](./public/resume.pdf)
+
+</details>
+
+---
+
+## 🛠️ Technical Arsenal (30 Skills)
+
+| Domain | Technologies |
+| :--- | :--- |
+| **AI & Data Science** | Machine Learning, Computer Vision, Pandas, NumPy, Scikit-Learn, Generative AI |
+| **Languages** | Python, SQL, TypeScript, JavaScript, C++, C |
+| **Frontend & UI** | React.js, Next.js, Vite, Tailwind CSS, HTML5 / CSS3 |
+| **Databases & Storage** | PostgreSQL, Supabase, MySQL, MongoDB |
+| **Tools & DevOps** | FastAPI, Docker, Git, GitHub, Linux, Vercel, Postman, n8n Automation, VS Code |
+
+> Official SVG brand marks are rendered via [`src/components/TechBrandIcon.tsx`](./src/components/TechBrandIcon.tsx) using `simple-icons` (plus theme-adaptive dark monochrome marks and a crisp VS Code vector).
+
+---
+
+## 📁 Repository Structure
+
+```text
 shahad-pathan-portfolio/
-├── 📁 public/
-│   ├── 📁 certificates/            # High-resolution verified credential images (Oracle, IBM, etc.)
-│   ├── 📁 projects/                # Production project screenshots (PRISM, Wriper, VidSnap, etc.)
-│   ├── 📁 screenshots/             # README and interactive showcase graphics
-│   ├── 📄 resume.pdf               # Verified official curriculum vitae
-│   ├── 📄 favicon.svg              # Custom SP monogram vector favicon
-│   └── 📄 robots.txt               # Search engine indexing configuration
-├── 📁 src/
-│   ├── 📁 components/
-│   │   ├── 📁 chat/                # Shahad AI conversational assistant component
-│   │   ├── 📁 motion/              # ScrollReveal, Antigravity canvas & particle grid
-│   │   ├── 📁 projects/            # ProjectCard, ProjectGallery, TechTags, Case Studies
-│   │   ├── 📁 sections/            # Hero, About, Skills, Experience, Education, Awards, Contact
-│   │   ├── 📁 ui/                  # Radix UI primitives, badges, buttons, tooltips
-│   │   ├── 📄 BrandLogo.tsx        # SP brand mark with live status indicator
-│   │   ├── 📄 Footer.tsx           # Live IST clock, visitor telemetry & navigation
-│   │   ├── 📄 HeroTerminal.tsx     # Interactive animated shell terminal
-│   │   └── 📄 Navbar.tsx           # Sticky navigation bar with active scroll-spy
-│   ├── 📁 data/                    # Strongly-typed immutable repository data models
-│   │   ├── 📄 about.ts             # Professional narrative, philosophy & milestones
-│   │   ├── 📄 awards.ts            # 11 verified certificates, verification URLs & Credential IDs
-│   │   ├── 📄 experience.ts        # GTU academic specifications & 4 verified internships
-│   │   ├── 📄 navigation.ts        # Global navigation routes
-│   │   ├── 📄 profile.ts           # Contact channels (+919913031752), social links & SEO tags
-│   │   ├── 📄 projects.ts          # Comprehensive case studies, architectures & problem statements
-│   │   ├── 📄 skills.ts            # Categorized engineering competencies
-│   │   └── 📄 social.ts            # Social channels and URLs
-│   ├── 📁 lib/                     # Utilities, local visitor tracker & AI inference engine
-│   │   ├── 📄 aiInferenceEngine.ts # Dynamic semantic knowledge engine
-│   │   └── 📄 utils.ts             # Tailwind class merging & formatting utilities
-│   ├── 📁 routes/                  # Type-safe file-based TanStack Start routes
-│   │   ├── 📄 __root.tsx           # Root document shell, global SEO & theme provider
-│   │   ├── 📄 index.tsx            # Main interactive landing page
-│   │   └── 📁 projects/            # Projects showcase & dynamic $slug.tsx case study routes
-│   └── 📄 styles.css               # OKLCH color design tokens, glassmorphism & glow FX
-├── 📄 package.json                 # Project dependencies and script declarations
-├── 📄 tsconfig.json                # TypeScript strict configuration
-├── 📄 vite.config.ts               # Vite bundler & Nitro SSR configuration
-└── 📄 README.md                    # Comprehensive repository documentation
+├── public/
+│   ├── certificates/              # Verified credential images (incl. dual Cisco certificates)
+│   ├── projects/                  # Case study screenshots (PRISM, Wriper, VidSnap, VimaBazzar)
+│   ├── shahad/                    # ParticleArt assets (art0–2.webp, art0–2.json, DM Mono font)
+│   ├── shahad-profile.png         # Alpha-matted transparent portrait used in About section
+│   ├── resume-preview.png         # High-resolution inline resume preview
+│   ├── resume.pdf                 # Downloadable official resume PDF
+│   └── favicon.* / robots.txt     # Multi-size icons & SEO crawler rules
+├── src/
+│   ├── components/
+│   │   ├── chat/                  # PortfolioChatbot.tsx (on-device Shahad AI assistant)
+│   │   ├── motion/                # AmbientBackground, ScrollReveal
+│   │   ├── portfolio-fixes/       # InitialLoader (SP intro), drawSP.mjs, ResumeViewer
+│   │   ├── projects/              # ProjectCard, Hero, Architecture, Challenges, Gallery, etc.
+│   │   ├── sections/              # About, Skills, FeaturedProjects, Experience, Awards, Resume, Contact
+│   │   ├── shahad/                # Hero, ParticleArt, GitHubActivity, activity.ts, shahad.css
+│   │   ├── ui/                    # Radix UI primitives & container utilities
+│   │   ├── BrandLogo.tsx          # Compact brand mark
+│   │   ├── Footer.tsx             # Credits bar with animated orange heart
+│   │   ├── Navbar.tsx             # Floating frosted-glass pill navbar
+│   │   ├── TechBrandIcon.tsx      # Official brand icons via simple-icons
+│   │   └── ThemeToggle.tsx        # Dark / Light mode toggle
+│   ├── data/                      # Typed immutable portfolio data models
+│   ├── lib/
+│   │   ├── githubActivity.ts      # Live GitHub contributions server function (2-min cache)
+│   │   ├── aiInferenceEngine.ts   # Local multi-intent portfolio Q&A engine
+│   │   └── utils.ts               # Tailwind class-merging helpers
+│   ├── routes/
+│   │   ├── __root.tsx             # HTML shell, theme hydration, error boundary, Analytics
+│   │   ├── index.tsx              # Primary landing page route
+│   │   └── projects/              # /projects and dynamic /projects/$slug case studies
+│   └── styles.css                 # Tailwind v4 design tokens (dark & light themes)
+├── package.json                   # Exact pinned TanStack versions & dependencies
+├── tsconfig.json                  # Strict TypeScript config
+└── vite.config.ts                 # Vite 8 + TanStack Start + Nitro Vercel preset
 ```
 
 ---
 
-## 🚀 Quick Start & Local Development
+## 💻 Local Development & Verification
 
 ### Prerequisites
-- **Node.js**: `v20.0.0` or higher
-- **Package Manager**: `npm` (v10+), `pnpm` (v9+), or `bun`
+- **Node.js** `>= 20` (production serverless target uses `nodejs24.x`)
+- **npm** `>= 10`
 
-### 1. Clone the Repository
+### Commands
+
 ```bash
+# 1. Clone & install
 git clone https://github.com/SHAHADPATHAN/shahad-pathan-portfolio.git
 cd shahad-pathan-portfolio
-```
-
-### 2. Install Project Dependencies
-```bash
 npm install
-```
 
-### 3. Start Local Development Server
-```bash
+# 2. Start local dev server (HMR)
 npm run dev
-```
-Navigate to [http://localhost:8080](http://localhost:8080) in your browser. The application supports Hot Module Replacement (HMR).
 
-### 4. Compile & Validate Type Safety
-```bash
+# 3. Run strict TypeScript check
 npx tsc --noEmit
-```
 
-### 5. Build for Production
-```bash
+# 4. Run ESLint
+npm run lint
+
+# 5. Build client + SSR + Nitro Vercel output
 npm run build
-```
 
-### 6. Preview Production Server Locally
-```bash
+# 6. Preview production build locally
 npm run preview
 ```
 
 ---
 
-## 🌐 Deployment to Vercel
+## ⚙️ Configuration & Environment Variables
 
-This repository is pre-configured with Nitro's native `vercel` serverless preset:
+No environment variables are required for public deployment — live public GitHub contributions, the contact form, and the on-device AI assistant work out of the box.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FSHAHADPATHAN%2Fshahad-pathan-portfolio)
-
-1. Import your cloned GitHub repository into [Vercel](https://vercel.com).
-2. Framework Preset is automatically detected as **Vite / Nitro**.
-3. Output Directory: `.output`.
-4. Deploy with one click for global Edge CDN distribution.
+| Variable | Required | Scope | Purpose |
+| :--- | :---: | :--- | :--- |
+| `GITHUB_TOKEN` | Optional | Server only | Enables GitHub GraphQL queries inside `src/lib/githubActivity.ts` so **private contributions** are included alongside public activity. Never expose with a client prefix. |
 
 ---
 
-## 📬 Direct Contact & Recruiter Connect
+## 🔒 Security & Production Hardening
+
+- **Patched `CVE-2026-102989` (XSS)** — Upgraded `@tanstack/react-start` to `1.168.61`, resolving `@tanstack/start-server-core` to `1.169.40`, `@tanstack/react-router` to `1.170.42`, and `@tanstack/router-plugin` to `1.168.43` (fully deduped `@tanstack/router-core@1.171.35`).
+- **Updated Error Boundary Contract** — Hardened `ErrorComponent` in `src/routes/__root.tsx` to type `error: unknown` safely.
+- **No Exposed Secrets** — Server-only `GITHUB_TOKEN` lookup stays strictly inside `createServerFn` handlers; zero credentials are committed to git.
+- **Accessibility & Motion Respect** — Reduced-motion fallbacks are implemented for both the SP particle intro and the scroll-driven Technical Arsenal.
+
+---
+
+## 🌐 Deployment
+
+Pre-configured with **Nitro v3 (`preset: "vercel"`)**. Every push to `main` triggers an automated Vercel Production build outputting to `.vercel/output`.
+
+- **Production URL**: [https://shahadpathan.vercel.app](https://shahadpathan.vercel.app)
+- **Runtime**: `nodejs24.x` (web entry format)
+
+---
+
+## 📬 Recruiter Connect
 
 <div align="center">
 
-### **Shahad Pathan**
-*Computer Engineering Undergraduate • Gujarat Technological University (GTU '28)*  
-*AI / Data Science Specialist & Full-Stack Software Engineer*
+**Shahad Pathan** · Mahesana, Gujarat, India  
+*Open to AI/ML, Data Science, and Full-Stack Software Engineering internships & roles.*
+
+[![Email](https://img.shields.io/badge/sahadpathan2697%40gmail.com-FF7025?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sahadpathan2697@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-141414?style=for-the-badge&logo=linkedin&logoColor=F5F5F5)](https://www.linkedin.com/in/shahad-pathan/)
+[![GitHub](https://img.shields.io/badge/GitHub-141414?style=for-the-badge&logo=github&logoColor=F5F5F5)](https://github.com/SHAHADPATHAN)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-141414?style=for-the-badge&logo=whatsapp&logoColor=34D399)](https://wa.me/919913031752)
 
 <br />
 
-<a href="tel:+919913031752">
-  <img src="https://img.shields.io/badge/Direct_Phone-%2B91_99130_31752-22C55E?style=for-the-badge&logo=phone&logoColor=white" alt="Direct Phone" />
-</a>
-<a href="https://wa.me/919913031752">
-  <img src="https://img.shields.io/badge/WhatsApp-Direct_Chat-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp" />
-</a>
-<a href="mailto:sahadpathan2697@gmail.com">
-  <img src="https://img.shields.io/badge/Email-sahadpathan2697%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-</a>
-<a href="https://www.linkedin.com/in/shahad-pathan/">
-  <img src="https://img.shields.io/badge/LinkedIn-Shahad_Pathan-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-</a>
-<a href="https://github.com/SHAHADPATHAN">
-  <img src="https://img.shields.io/badge/GitHub-SHAHADPATHAN-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-</a>
-<a href="https://shahadpathan.vercel.app">
-  <img src="https://img.shields.io/badge/Portfolio_Website-shahadpathan.vercel.app-FF6B00?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Portfolio" />
-</a>
+<sub>Built with care by <a href="https://github.com/SHAHADPATHAN">Shahad Pathan</a></sub>
 
-<br /><br />
-
-**Location**: Mahesana / Ahmedabad, Gujarat, India  
-**Availability**: Open for AI Engineering, Data Science, and Full-Stack Software Internships & Roles (Remote & On-site).
-
-</div>
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
-
-<div align="center">
-  <sub>Engineered with precision, passion, and pride by <a href="https://github.com/SHAHADPATHAN">Shahad Pathan</a>.</sub>
 </div>
