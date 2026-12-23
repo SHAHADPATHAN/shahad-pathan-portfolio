@@ -29,9 +29,9 @@ export const profile = {
   resumePath: "/resume.pdf",
   resumeAvailable: true,
   seo: {
-    title: "Shahad Pathan | Computer Engineering & Data Science Portfolio",
+    title: "Shahad Pathan | Official Portfolio",
     description:
-      "Official portfolio of Shahad Pathan, a Computer Engineering student at Gujarat Technological University (GTU '28) focused on Artificial Intelligence, Data Science, Machine Learning, Python, and modern full-stack software.",
+      "Official portfolio of Shahad Pathan, a Computer Engineering student at Gujarat Technological University (GTU '28) focused on Data Science, Machine Learning, and full-stack software.",
   },
 } as const;
 

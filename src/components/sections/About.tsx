@@ -126,7 +126,7 @@ export function About() {
             <div className="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[420px]">
               <img
                 src="/shahad-profile.png"
-                alt={profile.name}
+                alt="Shahad Pathan, Computer Engineering student at GTU"
                 width={640}
                 height={640}
                 loading="eager"

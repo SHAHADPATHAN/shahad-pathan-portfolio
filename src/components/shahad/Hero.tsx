@@ -151,12 +151,11 @@ export function Hero() {
             <span aria-hidden="true" />
             Available for internships
           </div>
-          {/* This route already has one accessible H1 with the full name. */}
-          <p className="sp-name">
+          <h1 className="sp-name">
             Shahad
             <br />
             <span>Pathan.</span>
-          </p>
+          </h1>
           <p className="sp-role">
             AI &amp; Data Science <span>/</span> GTU ’
             {profile.graduationYear.slice(-2)}

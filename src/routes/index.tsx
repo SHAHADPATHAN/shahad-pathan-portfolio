@@ -47,7 +47,8 @@ function Home() {
     "@type": "Person",
     "@id": `${profile.website}/#person`,
     name: profile.name,
-    jobTitle: `${profile.role} · AI & Data Science`,
+    alternateName: "SHAHADPATHAN",
+    jobTitle: "Computer Engineering Student · AI & Data Science",
     description: profile.seo.description,
     url: `${profile.website}/`,
     image: `${profile.website}/shahad-profile.png`,
@@ -77,6 +78,18 @@ function Home() {
     ],
   };
 
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${profile.website}/#website`,
+    name: profile.name,
+    alternateName: ["Shahad Pathan Portfolio", "SHAHADPATHAN"],
+    url: `${profile.website}/`,
+    description: profile.seo.description,
+    inLanguage: "en-IN",
+    publisher: { "@id": `${profile.website}/#person` },
+  };
+
   const profilePageSchema = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
@@ -84,17 +97,9 @@ function Home() {
     url: `${profile.website}/`,
     name: profile.seo.title,
     description: profile.seo.description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${profile.website}/#website` },
     mainEntity: { "@id": `${profile.website}/#person` },
-  };
-
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": `${profile.website}/#website`,
-    name: profile.name,
-    url: `${profile.website}/`,
-    description: profile.seo.description,
-    author: { "@id": `${profile.website}/#person` },
   };
 
   return (
@@ -112,10 +117,6 @@ function Home() {
       <Navbar />
 
       <main id="main">
-        <h1 className="sr-only">
-          {profile.name} — {profile.role} building AI, data and software solutions
-        </h1>
-
         {/* Hero with interactive particle art */}
         <Hero />
 

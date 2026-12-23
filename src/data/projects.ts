@@ -288,7 +288,7 @@ export const projects: Project[] = [
     category: "AI",
     technologies: ["TypeScript", "React", "Tailwind CSS", "AI / ML", "Computer Vision"],
     image: "/projects/wriper-ai.png",
-    imageAlt: "Wriper AI live web interface",
+    imageAlt: "Wriper AI background remover web interface built by Shahad Pathan",
     gallery: [
       {
         src: "/projects/wriper-ai.png",
@@ -372,7 +372,7 @@ export const projects: Project[] = [
     category: "AI",
     technologies: ["Python", "AI / ML", "FastAPI", "Computer Vision", "Render"],
     image: "/projects/vidsnap-ai.png",
-    imageAlt: "Vidsnap AI live web platform",
+    imageAlt: "Vidsnap AI video intelligence tool interface built by Shahad Pathan",
     gallery: [
       {
         src: "/projects/vidsnap-ai.png",
@@ -450,7 +450,7 @@ export const projects: Project[] = [
     category: "Web Development",
     technologies: ["HTML", "CSS", "JavaScript", "Responsive Design"],
     image: "/projects/vimabazzar.png",
-    imageAlt: "VimaBazzar live web platform",
+    imageAlt: "VimaBazzar insurance and financial web platform built by Shahad Pathan",
     gallery: [
       {
         src: "/projects/vimabazzar.png",
