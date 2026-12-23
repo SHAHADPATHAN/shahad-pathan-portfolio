@@ -1,12 +1,23 @@
 <div align="center">
 
-<img src="./public/shahad-profile.png" alt="Shahad Pathan" width="112" />
+```text
+   ███████╗██████╗
+   ██╔════╝██╔══██╗
+   ███████╗██████╔╝
+   ╚════██║██╔═══╝
+   ███████║██║     ██╗
+   ╚══════╝╚═╝     ╚═╝
+```
 
 # Shahad Pathan.
 
-**AI & Data Science Engineer · Computer Engineering @ GTU ('28) · Full-Stack Systems Builder**
+![Status](https://img.shields.io/badge/STATUS-AVAILABLE_FOR_INTERNSHIPS-141414?style=flat-square&labelColor=0A0A0A&color=34D399)
+![Role](https://img.shields.io/badge/FOCUS-AI_%26_DATA_SCIENCE-141414?style=flat-square&labelColor=0A0A0A&color=FF7025)
+![University](https://img.shields.io/badge/GTU-'28_B.E._COMPUTER_ENGINEERING-141414?style=flat-square&labelColor=0A0A0A&color=949494)
 
-*Official repository for a high-contrast, edge-rendered developer portfolio engineered with TanStack Start, React 19, TypeScript, Tailwind CSS v4, and Nitro SSR.*
+**AI & Data Science Engineer · Full-Stack Systems Builder · Edge-Rendered Portfolio**
+
+*A minimalist, high-contrast engineering showcase crafted with TanStack Start, React 19, TypeScript, Tailwind CSS v4, custom HTML5 Canvas motion systems, and Nitro SSR.*
 
 <br />
 
@@ -39,6 +50,7 @@
 - [Executive Summary](#-executive-summary)
 - [At-a-Glance Snapshot](#-at-a-glance-snapshot)
 - [Signature Portfolio Features](#-signature-portfolio-features)
+- [Custom Canvas & Motion Engineering](#-custom-canvas--motion-engineering)
 - [Design System & Typography](#-design-system--typography)
 - [System Architecture & Data Flow](#-system-architecture--data-flow)
 - [Featured Engineering Systems](#-featured-engineering-systems)
@@ -89,16 +101,28 @@ Every section is backed by strongly typed data modules in `src/data/`, server-si
 | :--- | :--- | :--- |
 | **SP Particle Intro Overlay** | `src/components/portfolio-fixes/InitialLoader.tsx` + `drawSP.mjs` | Fixed full-viewport canvas intro assembling flowing particles into `SP` initials on every load/refresh. React 19 Strict Mode safe, draws frame 0 immediately, supports **Skip** button & `Escape`, respects `prefers-reduced-motion`, fades smoothly in 260 ms. |
 | **Interactive Particle Hero** | `src/components/shahad/Hero.tsx` + `ParticleArt.tsx` | Mouse-responsive orange particle artwork driven by original WebP assets and JSON motion paths (`public/shahad/art0–2.*`). Defaults to the **Neural Knot** with shape switching, pause/play controls, `Ctrl + K` shortcut, and green availability dot. |
-| **Floating Glass Pill Navbar** | `src/components/Navbar.tsx` + `BrandLogo.tsx` | Centered frosted-glass capsule (`backdrop-blur-xl`) with spring-animated sliding orange active indicator (`layoutId="navbar-active-pill"`), compact `SHAHAD.PATHAN` mark, theme toggle, Resume CTA, and mobile glass menu. |
-| **Editorial About Section** | `src/components/sections/About.tsx` | Oversized translucent `ENGINEER` backdrop wordmark, clean two-paragraph recruiter summary, direct links (`Get in Touch`, `Resume`, `GitHub`, `LinkedIn`), and alpha-matted transparent portrait (`public/shahad-profile.png`). |
+| **Orbital Ember-Comet Navbar** | `src/components/Navbar.tsx` + `BrandLogo.tsx` | Centered frosted-glass capsule (`backdrop-blur-xl`) with a GPU-accelerated sliding indicator (`translate3d` + `width`), continuous `Resume → Certificates` scroll mapping, translucent hover capsule, and a **custom parabolic HTML5 Canvas comet arc** with scattering sparks, landing pulse ring, and diagonal specular pill sweep on every section jump. |
+| **Editorial About Section** | `src/components/sections/About.tsx` | Oversized translucent `ENGINEER` backdrop wordmark, concise two-paragraph recruiter summary, and direct links (`Get in Touch`, `Resume`, `GitHub`, `LinkedIn`). |
 | **Live GitHub Activity Heatmap** | `src/lib/githubActivity.ts` + `GitHubActivity.tsx` | TanStack Start `createServerFn` fetching **directly from GitHub's official contributions calendar** (`cache: "no-store"`, 2-minute TTL) to eliminate third-party proxy lag. Optional `GITHUB_TOKEN` GraphQL upgrade for private contributions, `jogruber.de` backup, and deterministic offline fallback (`activity.ts`). |
-| **Scroll-Driven Technical Arsenal** | `src/components/sections/Skills.tsx` + `TechBrandIcon.tsx` | Pinned sticky viewport showcase (`h-[340vh] md:h-[420vh]`) powered by native `window` scroll + `rAF` that highlights **one official brand logo and name at a time** across 16 core technologies using `simple-icons`. Automatically falls back to a static grid when `prefers-reduced-motion` is enabled. |
+| **Orbital Reactor Technical Arsenal** | `src/components/sections/Skills.tsx` + `TechBrandIcon.tsx` | Pinned sticky viewport showcase (`h-[340vh] md:h-[420vh]`) displaying **one official brand logo and name at a time** across 16 core technologies via `simple-icons`. Surrounded by scroll-driven SVG orbital progress rings with an orbiting tip spark, counter-rotating dashed reticle, dynamic brand-color aura cross-fade, shockwave ring + 18-spark burst per swap, live 3D mouse tilt, and minimal `01 / 16` readout. |
 | **Hover-Accordion Experience** | `src/components/sections/Experience.tsx` | Desktop horizontal accordion (`lg+`) where hovered/focused cards expand with an orange top-edge glow, concise summary, orange-dot highlights, and real brand-logo skill pills. Collapsed rails display year, glowing marker, and `HOVER →` cue. Converts to a vertical tap accordion on mobile/tablet. |
 | **Dual-Tone Heading System** | `src/components/sections/SectionHeading.tsx` | Automatic `foreground` + orange `text-primary` split on section and case-study headings (with optional `accent` override), giving every route consistent visual rhythm across dark and light modes. |
 | **3D Tilt Awards & Glass Inspector** | `src/components/sections/Awards.tsx` | Domain filtering, live search, horizontal carousel, dual-document switcher for bundled credentials (Cisco course completion + official award), and translucent frosted-glass fullscreen viewer with zoom, rotation, keyboard shortcuts, and verification links. |
 | **Compact Responsive Resume Viewer** | `src/components/sections/ResumeSection.tsx` + `ResumeViewer.tsx` | 2-column recruiter layout showing the entire `/resume-preview.png` edge-to-edge inline with zero native scrollbars. Clicking **Expand** opens a fullscreen modal (native PDF iframe on desktop fine-pointer browsers; 100%–350% zoom + Fit Width on mobile). |
 | **Minimal "Let's Connect" Hub** | `src/components/sections/Contact.tsx` | Centered form card backed by `formsubmit.co` AJAX delivery (no mail-client redirect), high-contrast full-width submit button, 4-card direct-connect grid (`Email`, `LinkedIn`, `GitHub`, `Phone & WhatsApp`), location bar, and WhatsApp/Call/Copy modal. |
 | **On-Device Shahad AI Assistant** | `src/components/chat/PortfolioChatbot.tsx` + `aiInferenceEngine.ts` | Zero-cost client-side semantic inference engine answering questions about projects, internships, skills, certificates, education, and contact info with monochrome Lucide quick-actions and Web Speech read-aloud support. |
+
+---
+
+## ⚛️ Custom Canvas & Motion Engineering
+
+Zero third-party animation bloat where precision matters — three bespoke, hardware-accelerated motion systems share a unified orange/white particle visual language and honor `prefers-reduced-motion`:
+
+| System | Technique | Runtime Guarantees |
+| :--- | :--- | :--- |
+| **SP Particle Intro** | Immediate frame-0 `<canvas>` draw assembling flowing particles into `SP` initials | React 19 Strict Mode safe · `Escape` / **Skip** support · 260 ms fade-out |
+| **Orbital Ember-Comet Arc** | Quadratic Bézier ribbon + additive ember sparks + landing ellipse ripple + pill shimmer sweep | Automatic height scaling by jump distance · DPR-capped (`<= 2`) · Dark & light composite modes |
+| **Orbital Reactor Spotlight** | Scroll-linked SVG stroke arc + counter-rotating dashed reticle + brand-tinted shockwave/particle canvas + damped 3D perspective tilt | Direct DOM transform updates via `rAF` · **0 React re-renders per scroll frame** · Static grid fallback for reduced motion |
 
 ---
 
